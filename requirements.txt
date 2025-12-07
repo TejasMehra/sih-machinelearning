@@ -1,0 +1,13 @@
+praw
+pandas
+spacy
+geopy
+streamlit
+streamlit-folium
+folium
+scikit-learn
+numpy
+vaderSentiment
+pymongo
+google-api-python-client
+#python -m spacy download en_core_web_sm
