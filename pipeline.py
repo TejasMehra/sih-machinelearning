@@ -1,195 +1,325 @@
 # pipeline.py
+"""
+Robust pipeline that scrapes, classifies, geocodes, enriches (reddit + optional YouTube),
+computes engagement, saves CSV, and upserts into MongoDB.
+
+Fixes:
+ - removes duplicate columns
+ - converts pandas datetime / NaT to ISO strings (or None) to avoid Mongo serialization errors
+ - converts numpy types to native Python types before upsert
+"""
+
+import os
+import time
+import math
 import pandas as pd
+import numpy as np
+from datetime import datetime, timezone
+from pymongo import MongoClient
+
+# local modules (must exist in project)
 from scraper import scrape_posts
 from classifier import IndianFloodClassifier
 from geolocation import geocode_dataframe
-from pymongo import MongoClient
+from reddit_engagement import enrich_with_reddit_engagement
 
-# =========================
-# MongoDB Setup
-# =========================
-MONGO_URI = "mongodb+srv://suryansh:GWkKOheUB1gPTJLR@natours.umlxclk.mongodb.net/Users?retryWrites=true&w=majority&appName=SIH"
-DB_NAME = "Users"          # database name
-COLLECTION_NAME = "Social_Media_Analysis"  # collection name
+# Optional YouTube handling
+try:
+    from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
+    YT_API_AVAILABLE = True
+except Exception:
+    YT_API_AVAILABLE = False
 
-# Flood-related keywords for sanity filter
+# ---------------------
+# Config (env overrides)
+# ---------------------
+MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://suryansh:GWkKOheUB1gPTJLR@natours.umlxclk.mongodb.net/Users?retryWrites=true&w=majority&appName=SIH")
+DB_NAME = os.getenv("DB_NAME", "Users")
+COLLECTION_NAME = os.getenv("COLLECTION_NAME", "Social_Media_Analysis")
+
+LIMIT_PER_SUB = int(os.getenv("LIMIT_PER_SUB", "200"))
+FETCH_TOP_COMMENT = os.getenv("FETCH_TOP_COMMENT", "false").lower() in ("1", "true", "yes")
+
+REDDIT_CACHE = os.getenv("REDDIT_CACHE", "reddit_cache.json")
+REDDIT_RATE_DELAY = float(os.getenv("REDDIT_RATE_DELAY", "0.12"))
+
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", None)
+YT_SERVICE = None
+if YOUTUBE_API_KEY and YT_API_AVAILABLE:
+    try:
+        YT_SERVICE = build("youtube", "v3", developerKey=YOUTUBE_API_KEY)
+    except Exception:
+        YT_SERVICE = None
+
+PROCESSED_CSV = os.getenv("PROCESSED_CSV", "processed_posts_with_engagement.csv")
+
+# flood keywords
 FLOOD_KEYWORDS = [
     "flood", "flooded", "flooding", "rain", "rainfall", "monsoon",
     "waterlogging", "dam", "overflow", "river", "inundated", "cyclone",
-    "deluge", "storm", "cloudburst"
+    "deluge", "storm", "cloudburst", "swell", "surge", "tsunami", "high tide"
 ]
 
+# ---------------------
+# Utilities
+# ---------------------
 def is_flood_related(text: str) -> bool:
-    """Simple keyword sanity filter"""
-    text_lower = str(text).lower()
-    return any(word in text_lower for word in FLOOD_KEYWORDS)
+    if text is None:
+        return False
+    tl = str(text).lower()
+    return any(k in tl for k in FLOOD_KEYWORDS)
 
-
-def dedupe_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    """Defensive dedupe: url -> exact text -> optional fuzzy dedupe"""
-    initial = len(df)
-
-    # 1) drop duplicates by URL (fast and deterministic)
-    if "url" in df.columns:
-        df = df.drop_duplicates(subset=["url"])
-    # 2) drop exact text duplicates
-    df = df.drop_duplicates(subset=["text"])
-    df = df.reset_index(drop=True)
-    after_exact = len(df)
-    print(f"[INFO] Dedupe: {initial - after_exact} rows removed by url/text exact dedupe")
-
-    # 3) optional fuzzy dedupe using TF-IDF + cosine similarity (best-effort; may be slow)
+def safe_to_datetime(val):
+    if pd.isna(val):
+        return pd.NaT
+    if isinstance(val, datetime):
+        return val
     try:
-        if len(df) > 1:
-            from sklearn.feature_extraction.text import TfidfVectorizer
-            from sklearn.metrics.pairwise import cosine_similarity
-            import numpy as np
+        # parse string
+        return pd.to_datetime(val, utc=True)
+    except Exception:
+        try:
+            return datetime.fromtimestamp(float(val), tz=timezone.utc)
+        except Exception:
+            return pd.NaT
 
-            texts = df["text"].fillna("").astype(str).tolist()
-            vec = TfidfVectorizer(max_features=2000).fit_transform(texts)
-            sim = cosine_similarity(vec)
-            n = len(texts)
-            keep = np.ones(n, dtype=bool)
-            threshold = 0.92  # tune: 0.8-0.95
-            for i in range(n):
-                if not keep[i]:
-                    continue
-                dup_idx = np.where((sim[i] >= threshold) & (np.arange(n) > i))[0]
-                keep[dup_idx] = False
-            df = df[keep].reset_index(drop=True)
-            print(f"[INFO] Fuzzy dedupe applied, {np.sum(~keep)} near-duplicates removed")
-    except Exception as e:
-        print(f"[WARN] fuzzy dedupe skipped: {e}")
+# youtube helpers
+def extract_youtube_id_from_url(url: str):
+    if not isinstance(url, str) or not url:
+        return None
+    from urllib.parse import urlparse, parse_qs
+    parsed = urlparse(url)
+    if parsed.netloc and ("youtube.com" in parsed.netloc or "youtu.be" in parsed.netloc):
+        q = parse_qs(parsed.query).get("v")
+        if q:
+            return q[0]
+        path = parsed.path.strip("/")
+        if path:
+            return path.split("/")[-1]
+    return None
 
+def fetch_youtube_metrics(video_id: str):
+    if not video_id or YT_SERVICE is None:
+        return {}
+    try:
+        resp = YT_SERVICE.videos().list(part="statistics", id=video_id).execute()
+        items = resp.get("items", [])
+        if not items:
+            return {}
+        stats = items[0].get("statistics", {})
+        return {
+            "yt_view_count": int(stats.get("viewCount", 0)),
+            "yt_like_count": int(stats.get("likeCount", 0)) if stats.get("likeCount") is not None else 0,
+            "yt_comment_count": int(stats.get("commentCount", 0)) if stats.get("commentCount") is not None else 0
+        }
+    except Exception:
+        return {}
+
+def compute_combined_engagement(df: pd.DataFrame):
+    df = df.copy()
+    if "reddit_engagement_score" not in df.columns:
+        df["reddit_engagement_score"] = 0.0
+    for c in ["yt_view_count", "yt_like_count", "yt_comment_count"]:
+        if c not in df.columns:
+            df[c] = 0
+        df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
+
+    def norm_p95(series):
+        p95 = series.quantile(0.95)
+        if p95 <= 0:
+            p95 = series.max() if series.max() > 0 else 1.0
+        return series.clip(upper=p95) / float(p95)
+
+    df["n_yt_views"] = norm_p95(df["yt_view_count"])
+    df["n_yt_likes"] = norm_p95(df["yt_like_count"])
+    df["n_yt_comments"] = norm_p95(df["yt_comment_count"])
+    df["yt_base"] = 0.5 * df["n_yt_views"] + 0.3 * df["n_yt_likes"] + 0.2 * df["n_yt_comments"]
+    df["engagement_score_raw"] = 0.6 * df["reddit_engagement_score"].fillna(0) + 0.4 * df["yt_base"].fillna(0)
+    p95 = df["engagement_score_raw"].quantile(0.95)
+    if p95 <= 0:
+        p95 = df["engagement_score_raw"].max() if df["engagement_score_raw"].max() > 0 else 1.0
+    df["engagement_score"] = (df["engagement_score_raw"].clip(upper=p95) / float(p95)).fillna(0.0)
     return df
 
-
-def run_pipeline(limit_per_sub=300):
-    print("Scraping posts...")
-    df = scrape_posts(limit_per_sub=limit_per_sub)
-    print(f"[INFO] Scraped {len(df)} rows")
-
-    # Defensive dedupe immediately
-    df = dedupe_dataframe(df)
-
-    if df.empty:
-        print("⚠️ No posts scraped.")
-        return
-
-    print("Classifying posts...")
-    clf = IndianFloodClassifier()
-    labels = []
-    for text in df["text"].fillna(""):
-        try:
-            label = clf.predict(text)
-        except Exception as e:
-            # fallback: if classifier expects batch or throws, treat as 0
-            print(f"[WARN] classifier error on one text: {e}")
-            label = 0
-        labels.append(label)
-    df["flood_label"] = labels
-
-    # Keep only posts classified as flood AND containing flood keywords
-    df = df[(df["flood_label"] == 1) & (df["text"].apply(is_flood_related))]
-    df = df.reset_index(drop=True)
-    print(f"[INFO] {len(df)} posts after classifier + keyword sanity filter")
+# ---------------------
+# Main pipeline
+# ---------------------
+def run_pipeline(limit_per_sub=LIMIT_PER_SUB, fetch_top_comment=FETCH_TOP_COMMENT):
+    print("[PIPELINE] Starting scrape...")
+    df = scrape_posts(limit_per_sub=limit_per_sub, fetch_top_comment=fetch_top_comment)
+    print(f"[PIPELINE] Scraped {len(df)} rows")
 
     if df.empty:
-        print("⚠️ No posts to geocode or insert.")
+        print("[PIPELINE] No posts scraped. Exiting.")
         return
 
-    # Safe geocoding: try to extract city from subreddit or text first (fast), else call geocode_dataframe
-    KNOWN_CITIES = {
-        "chennai": (13.0827, 80.2707),
-        "mumbai": (19.0760, 72.8777),
-        "delhi": (28.7041, 77.1025),
-        "bangalore": (12.9716, 77.5946),
-        "kolkata": (22.5726, 88.3639),
-        "hyderabad": (17.3850, 78.4867),
-        "pune": (18.5204, 73.8567),
-        "ahmedabad": (23.0225, 72.5714),
-        "lucknow": (26.8467, 80.9462),
-        "jaipur": (26.9124, 75.7873),
-    }
+    # remove completely duplicated column names (keep first occurrence)
+    if df.columns.duplicated().any():
+        print("[PIPELINE] Warning: duplicate column names detected — removing duplicates (keeping first occurrence).")
+        df = df.loc[:, ~df.columns.duplicated()]
 
-    def extract_city_coords(row):
-        sub = str(row.get("subreddit", "")).lower()
-        txt = str(row.get("text", "")).lower()
-        # check subreddit first
-        for k, v in KNOWN_CITIES.items():
-            if k in sub:
-                return v
-        # then check text
-        for k, v in KNOWN_CITIES.items():
-            if k in txt:
-                return v
-        return None
-
-    df["city_coords"] = df.apply(extract_city_coords, axis=1)
-
-    # For rows without city_coords, call geocode_dataframe (your existing helper)
-    to_geocode_idx = df[df["city_coords"].isnull()].index
-    if len(to_geocode_idx) > 0:
-        try:
-            print(f"[INFO] Geocoding {len(to_geocode_idx)} rows via geocode_dataframe...")
-            sub_df = df.loc[to_geocode_idx].copy()
-            geocoded = geocode_dataframe(sub_df, column="text")
-            # Expect geocode_dataframe to add 'lat' and 'lon' columns to returned df
-            # Update main df with lat/lon where available
-            for idx, row in geocoded.iterrows():
-                if "lat" in geocoded.columns and "lon" in geocoded.columns:
-                    df.at[idx, "lat"] = row.get("lat")
-                    df.at[idx, "lon"] = row.get("lon")
-        except Exception as e:
-            print(f"[WARN] geocode_dataframe failed: {e}")
-
-    # Fill lat/lon from city_coords when available
-    for idx, row in df[df["city_coords"].notnull()].iterrows():
-        lat, lon = row["city_coords"]
-        df.at[idx, "lat"] = lat
-        df.at[idx, "lon"] = lon
-
-    # drop helper column
-    if "city_coords" in df.columns:
-        df = df.drop(columns=["city_coords"])
-
-    # Final reset & info
-    df = df.reset_index(drop=True)
-    print(f"[INFO] Geocoding complete. {df['lat'].notnull().sum()} posts have coordinates out of {len(df)}")
-
-    print(f"Pipeline complete. {len(df)} posts ready for export and DB insert")
-
-    # =========================
-    # Save to CSV
-    # =========================
-    csv_path = "processed_posts.csv"
-    # ensure columns order includes lat/lon if available
-    cols = ["date", "subreddit", "text", "url", "flood_label"]
-    if "lat" in df.columns and "lon" in df.columns:
-        cols += ["lat", "lon"]
-    df.to_csv(csv_path, index=False)
-    print(f"📁 Saved {len(df)} posts to {csv_path}")
-
-    # =========================
-    # Save to MongoDB
-    # =========================
-    if not df.empty:
-        client = MongoClient(MONGO_URI)
-        db = client[DB_NAME]
-        collection = db[COLLECTION_NAME]
-
-        # Convert DataFrame to list of dicts
-        records = df.to_dict("records")
-
-        # Insert into MongoDB
-        try:
-            collection.insert_many(records)
-            print(f"✅ Inserted {len(records)} posts into MongoDB collection '{COLLECTION_NAME}'")
-        except Exception as e:
-            print(f"[ERROR] Failed to insert into MongoDB: {e}")
+    # normalize date column
+    if "date" in df.columns:
+        df["date_parsed"] = df["date"].apply(safe_to_datetime)
+        df["date_parsed"] = pd.to_datetime(df["date_parsed"], utc=True, errors="coerce")
     else:
-        print("⚠️ No posts to insert into MongoDB.")
+        df["date_parsed"] = pd.NaT
 
+    # dedupe (prefer reddit_id)
+    if "reddit_id" in df.columns:
+        before = len(df)
+        df = df.drop_duplicates(subset=["reddit_id"])
+        print(f"[PIPELINE] Deduped by reddit_id: {before} -> {len(df)}")
+    else:
+        before = len(df)
+        df = df.drop_duplicates(subset=["url", "text"])
+        print(f"[PIPELINE] Deduped by url+text: {before} -> {len(df)}")
 
+    # ensure text exists
+    if "text" not in df.columns:
+        df["text"] = df.get("title", "") + " " + df.get("selftext", "")
+        df["text"] = df["text"].fillna("")
+
+    # classification
+    print("[PIPELINE] Loading classifier...")
+    clf = IndianFloodClassifier()
+    texts = df["text"].fillna("").astype(str).tolist()
+    preds = []
+    for t in texts:
+        try:
+            preds.append(clf.predict(t))
+        except Exception as e:
+            print(f"[PIPELINE] Classifier error on sample: {e}")
+            preds.append(0)
+    df["flood_label"] = preds
+
+    # filter by classifier + keywords
+    pre_filter = len(df)
+    df = df[(df["flood_label"] == 1) & (df["text"].apply(is_flood_related))]
+    post_filter = len(df)
+    print(f"[PIPELINE] Filtered by classifier+keyword: {pre_filter} -> {post_filter}")
+
+    if df.empty:
+        print("[PIPELINE] No flood posts after filter. Exiting.")
+        return
+
+    # geocode
+    print("[PIPELINE] Geocoding...")
+    try:
+        df = geocode_dataframe(df, column="text")
+        if "lat" not in df.columns:
+            df["lat"] = np.nan
+        if "lon" not in df.columns:
+            df["lon"] = np.nan
+    except Exception as e:
+        print(f"[PIPELINE] Geocoding failed: {e}")
+        if "lat" not in df.columns: df["lat"] = np.nan
+        if "lon" not in df.columns: df["lon"] = np.nan
+
+    # reddit enrichment (cached)
+    print("[PIPELINE] Enriching reddit engagement (cached)...")
+    try:
+        df = enrich_with_reddit_engagement(df,
+                                          url_col="url",
+                                          subreddit_col="subreddit",
+                                          cache_path=REDDIT_CACHE,
+                                          rate_delay=REDDIT_RATE_DELAY,
+                                          compute_score=True)
+    except Exception as e:
+        print(f"[PIPELINE] Reddit enrichment failed: {e}")
+        for c in ["reddit_engagement_score", "reddit_score", "reddit_num_comments", "reddit_upvote_ratio", "reddit_age_days"]:
+            if c not in df.columns:
+                df[c] = 0.0
+
+    # youtube enrichment (best-effort)
+    if YT_SERVICE is not None:
+        print("[PIPELINE] Enriching YouTube metrics...")
+        for i, row in df.iterrows():
+            url = str(row.get("url", "") or "")
+            vid = extract_youtube_id_from_url(url)
+            if vid:
+                try:
+                    metrics = fetch_youtube_metrics(vid)
+                    for k, v in metrics.items():
+                        df.at[i, k] = v
+                    time.sleep(0.05)
+                except Exception:
+                    pass
+    else:
+        for c in ["yt_view_count", "yt_like_count", "yt_comment_count"]:
+            if c not in df.columns:
+                df[c] = 0
+
+    # combined engagement
+    print("[PIPELINE] Computing combined engagement score...")
+    df = compute_combined_engagement(df)
+
+    # rename date_parsed -> date (ISO strings will be applied before upsert)
+    if "date_parsed" in df.columns:
+        df = df.rename(columns={"date_parsed": "date"})
+
+    # Save CSV
+    print(f"[PIPELINE] Saving CSV to {PROCESSED_CSV} ...")
+    df.to_csv(PROCESSED_CSV, index=False, encoding="utf-8-sig")
+    print(f"[PIPELINE] Saved {len(df)} rows to {PROCESSED_CSV}")
+
+    # Prepare records: convert datetimes to ISO strings, NaT -> None, numpy -> native
+    print("[PIPELINE] Preparing records for Mongo upsert...")
+    df2 = df.copy()
+
+    # convert all datetime-like columns to ISO strings
+    for col in df2.columns:
+        if pd.api.types.is_datetime64_any_dtype(df2[col]) or pd.api.types.is_datetime64tz_dtype(df2[col]):
+            df2[col] = df2[col].apply(lambda x: x.isoformat() if pd.notna(x) else None)
+
+    # Some date fields might be object strings; try parsing and normalizing
+    # Also ensure we don't leave pandas NaT in any object column
+    for col in df2.columns:
+        # replace pandas NaT / NaN with None
+        df2[col] = df2[col].where(pd.notnull(df2[col]), None)
+
+    # ensure no duplicate column names (again)
+    if df2.columns.duplicated().any():
+        df2 = df2.loc[:, ~df2.columns.duplicated()]
+
+    # Convert numpy types to native python types in records
+    records = []
+    for rec in df2.to_dict(orient="records"):
+        clean = {}
+        for k, v in rec.items():
+            # numpy types (int64, float64, etc.) -> convert to Python types
+            if isinstance(v, (np.generic,)):
+                v = np.asscalar(v) if hasattr(np, "asscalar") else v.item()
+            clean[k] = v
+        records.append(clean)
+
+    # Upsert into MongoDB
+    print("[PIPELINE] Upserting into MongoDB...")
+    client = MongoClient(MONGO_URI)
+    db = client[DB_NAME]
+    coll = db[COLLECTION_NAME]
+
+    upserted = 0
+    for rec in records:
+        # build filter: reddit_id > url > text+date
+        if rec.get("reddit_id"):
+            filt = {"reddit_id": rec["reddit_id"]}
+        elif rec.get("url"):
+            filt = {"url": rec["url"]}
+        else:
+            filt = {"text": rec.get("text"), "date": rec.get("date")}
+
+        try:
+            res = coll.update_one(filt, {"$set": rec}, upsert=True)
+            if res.upserted_id or res.modified_count:
+                upserted += 1
+        except Exception as e:
+            print(f"[PIPELINE] Mongo upsert error for record (url={rec.get('url')}): {e}")
+
+    print(f"[PIPELINE] Upserted/updated {upserted} documents into {DB_NAME}.{COLLECTION_NAME}")
+    print("[PIPELINE] DONE.")
+
+# main
 if __name__ == "__main__":
-    run_pipeline(limit_per_sub=300)
+    run_pipeline(limit_per_sub=LIMIT_PER_SUB, fetch_top_comment=FETCH_TOP_COMMENT)

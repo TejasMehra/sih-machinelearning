@@ -1,87 +1,155 @@
 # scraper.py
+"""
+Reddit scraper for SIH pipeline.
+
+- Searches each subreddit for KEYWORDS over the past month.
+- Returns a DataFrame with columns:
+    date, subreddit, text, url, reddit_id,
+    reddit_score, reddit_num_comments, reddit_upvote_ratio,
+    reddit_is_gallery, reddit_is_video, reddit_created_utc,
+    reddit_top_comment  (optional: may be empty)
+- Dedupes by reddit_id.
+- Default: limit_per_sub=200, time_filter='month'
+
+Requires: praw, pandas
+"""
+
 import praw
 import pandas as pd
 from datetime import datetime, timezone, timedelta
+import time
+import os
 
+# ---------- PRAW Reddit credentials ----------
 reddit = praw.Reddit(
-    client_id="OZBxt7cmjKLPynXnPrJZ3w",
-    client_secret="0IiQaVvqF_1BYuDB-BTCVDBDwZaWpQ",
-    username="tejasmehra04",
-    password="tejmeh04",
-    user_agent="SIHFloodScraper by /u/tejasmehra04",
+    client_id=os.getenv("REDDIT_CLIENT_ID", "OZBxt7cmjKLPynXnPrJZ3w"),
+    client_secret=os.getenv("REDDIT_CLIENT_SECRET", "0IiQaVvqF_1BYuDB-BTCVDBDwZaWpQ"),
+    username=os.getenv("REDDIT_USERNAME", "tejasmehra04"),
+    password=os.getenv("REDDIT_PASSWORD", "tejmeh04"),
+    user_agent=os.getenv("REDDIT_USER_AGENT", "SIHFloodScraper by /u/tejasmehra04"),
     check_for_async=False
 )
 
+# ---------- Config ----------
 KEYWORDS = ["flood", "flooding", "waterlogging", "rain", "storm", "cyclone"]
 SUBREDDITS = [
-    "inIndiannews", "indianews", "Kerala", "Mumbai", "Delhi",
-    "Bangalore", "Chennai", "IndiaTodayLIVE", "IndiaSpeaks", "india"
+    "inIndiannews", "indianews", "Kerala", "Mumbai", "india_tourism",
+    "Bangalore", "Chennai", "IndiaTodayLIVE", "IndiaSpeaks", "IndiaWeather"
 ]
 
-def scrape_posts(limit_per_sub=300):
+# Increase posts per subreddit and use month timeframe
+DEFAULT_LIMIT_PER_SUB = 200
+TIME_FILTER = "month"  # 'day', 'week', 'month', 'year', 'all'
+
+# If True, try to fetch the top comment text for each submission (can slow things)
+FETCH_TOP_COMMENT = True
+TOP_COMMENT_MAX_CHARS = 500
+
+# Small delay between comment fetches to be polite (seconds)
+COMMENT_FETCH_DELAY = 0.08
+
+
+def scrape_posts(limit_per_sub=DEFAULT_LIMIT_PER_SUB, fetch_top_comment=FETCH_TOP_COMMENT):
     """
-    Scrape posts from the configured SUBREDDITS for KEYWORDS in the past month.
-    Deduplicate by post.id to avoid repeats when a post matches multiple keywords.
-    Returns DataFrame with columns: date, subreddit, text, url
+    Scrape posts from SUBREDDITS for KEYWORDS over TIME_FILTER.
+    Returns a pandas DataFrame.
     """
-    month_ago = datetime.now(timezone.utc) - timedelta(days=30)
-    posts = []
+    one_month_ago = datetime.now(timezone.utc) - timedelta(days=30)
     seen_ids = set()
+    posts = []
 
     for sub in SUBREDDITS:
         try:
             subreddit = reddit.subreddit(sub)
         except Exception as e:
-            print(f"[WARN] Could not access subreddit '{sub}': {e}")
+            print(f"[WARN] could not open subreddit {sub}: {e}")
             continue
 
         for keyword in KEYWORDS:
             try:
-                results = subreddit.search(keyword, sort="new", time_filter="month", limit=limit_per_sub)
-            except Exception as e:
-                print(f"[WARN] search failed on subreddit='{sub}' keyword='{keyword}': {e}")
-                continue
-
-            for post in results:
-                try:
+                # search returns Submission objects
+                for post in subreddit.search(keyword, sort="new", time_filter=TIME_FILTER, limit=limit_per_sub):
+                    # dedupe by id
                     pid = getattr(post, "id", None)
                     if not pid:
                         continue
-                    # dedupe by reddit post id
                     if pid in seen_ids:
                         continue
+                    seen_ids.add(pid)
 
-                    post_time = datetime.fromtimestamp(post.created_utc, tz=timezone.utc)
-                    if post_time < month_ago:
-                        continue
+                    # post time in UTC
+                    try:
+                        post_time = datetime.fromtimestamp(post.created_utc, tz=timezone.utc)
+                    except Exception:
+                        post_time = None
 
+                    # text: combine title + selftext (selftext may be empty)
                     title = getattr(post, "title", "") or ""
                     selftext = getattr(post, "selftext", "") or ""
-                    text = (title + " " + selftext).strip()
+                    text_combined = (title + " " + selftext).strip()
+
+                    # url field (original URL or media link)
+                    url = getattr(post, "url", "") or ""
+
+                    # engagement fields
+                    score = getattr(post, "score", None)
+                    num_comments = getattr(post, "num_comments", None)
+                    upvote_ratio = getattr(post, "upvote_ratio", None)
+                    is_gallery = getattr(post, "is_gallery", False)
+                    is_video = getattr(post, "is_video", False)
+
+                    top_comment_text = None
+                    if fetch_top_comment:
+                        # try to fetch top-level comments safely
+                        try:
+                            post.comments.replace_more(limit=0)
+                            comments = post.comments.list()
+                            if comments:
+                                # pick highest-score top-level comment
+                                top = max(comments, key=lambda c: getattr(c, "score", 0))
+                                top_comment_text = getattr(top, "body", None)
+                                if top_comment_text:
+                                    top_comment_text = top_comment_text[:TOP_COMMENT_MAX_CHARS]
+                        except Exception:
+                            top_comment_text = None
+                        # be polite
+                        time.sleep(COMMENT_FETCH_DELAY)
 
                     posts.append({
-                        "id": pid,
                         "date": post_time,
                         "subreddit": sub,
-                        "text": text,
-                        "url": getattr(post, "url", "")
+                        "text": text_combined,
+                        "url": url,
+                        "reddit_id": pid,
+                        "reddit_score": score,
+                        "reddit_num_comments": num_comments,
+                        "reddit_upvote_ratio": upvote_ratio,
+                        "reddit_is_gallery": bool(is_gallery),
+                        "reddit_is_video": bool(is_video),
+                        "reddit_created_utc": getattr(post, "created_utc", None),
+                        "reddit_top_comment": top_comment_text
                     })
-                    seen_ids.add(pid)
-                except Exception:
-                    # skip problematic post
-                    continue
+            except Exception as e:
+                print(f"[WARN] search error for subreddit={sub} keyword={keyword}: {e}")
+                # continue to next keyword/subreddit
 
-    # Force correct columns even if posts is empty (and keep same schema)
-    df = pd.DataFrame(posts)
-    # If id present, drop it so pipeline output matches expected columns
-    if "id" in df.columns:
-        df = df.drop(columns=["id"])
-    # Ensure column order
-    df = df.reindex(columns=["date", "subreddit", "text", "url"])
+    # Force correct columns (even if posts empty)
+    columns = [
+        "date", "subreddit", "text", "url", "reddit_id",
+        "reddit_score", "reddit_num_comments", "reddit_upvote_ratio",
+        "reddit_is_gallery", "reddit_is_video", "reddit_created_utc",
+        "reddit_top_comment"
+    ]
+    df = pd.DataFrame(posts, columns=columns)
+
+    # Optional: convert date column to ISO (string) for consistent CSV storage
+    if not df.empty and df["date"].notnull().any():
+        df["date"] = df["date"].apply(lambda x: x.isoformat() if pd.notnull(x) else None)
+
     return df
 
 
 if __name__ == "__main__":
-    df = scrape_posts(limit_per_sub=300)
+    df = scrape_posts(limit_per_sub=DEFAULT_LIMIT_PER_SUB, fetch_top_comment=FETCH_TOP_COMMENT)
     df.to_csv("reddit_posts.csv", index=False, encoding="utf-8-sig")
-    print(f"[OK] Scraped {len(df)} posts and wrote reddit_posts.csv")
+    print(f"[OK] Wrote {len(df)} rows to reddit_posts.csv")
