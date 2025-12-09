@@ -2,16 +2,14 @@
 """
 Reddit scraper for SIH pipeline.
 
-- Searches each subreddit for KEYWORDS over the past month.
+- Searches each subreddit for KEYWORDS over the past week.
 - Returns a DataFrame with columns:
-    date, subreddit, text, url, reddit_id,
+    date, subreddit, country, text, url, reddit_id,
     reddit_score, reddit_num_comments, reddit_upvote_ratio,
     reddit_is_gallery, reddit_is_video, reddit_created_utc,
-    reddit_top_comment  (optional: may be empty)
+    reddit_top_comment
 - Dedupes by reddit_id.
-- Default: limit_per_sub=200, time_filter='month'
-
-Requires: praw, pandas
+- Default: limit_per_sub=200, time_filter='week'
 """
 
 import praw
@@ -31,15 +29,26 @@ reddit = praw.Reddit(
 )
 
 # ---------- Config ----------
-KEYWORDS = ["flood", "flooding", "waterlogging", "rain", "storm", "cyclone"]
-SUBREDDITS = [
+# Core keywords (shared)
+KEYWORDS = ["flood", "flooding", "waterlogging", "rain", "storm", "cyclone", "tsunami", "earthquake", "cloudburst"]
+
+# India-focused subreddits (unchanged but cleaned)
+INDIA_SUBREDDITS = [
     "inIndiannews", "indianews", "Kerala", "Mumbai", "india_tourism",
-    "Bangalore", "Chennai", "IndiaTodayLIVE", "IndiaSpeaks", "IndiaWeather"
+    "Bangalore", "Chennai", "IndiaTodayLIVE", "IndiaWeather"
 ]
 
-# Increase posts per subreddit and use month timeframe
+# Japan-focused subreddits (English-language communities)
+JAPAN_SUBREDDITS = [
+    "japan", "japannews", "Tokyo", "Osaka", "JapanTravel"  # worldnews will be filtered by keyword
+]
+
+# Merge into SUBREDDITS scanned
+SUBREDDITS = list(dict.fromkeys(INDIA_SUBREDDITS + JAPAN_SUBREDDITS))
+
+# Increase posts per subreddit (keep high) and use week timeframe
 DEFAULT_LIMIT_PER_SUB = 200
-TIME_FILTER = "month"  # 'day', 'week', 'month', 'year', 'all'
+TIME_FILTER = "week"  # 'day', 'week', 'month', 'year', 'all' -> set to 'week' per request
 
 # If True, try to fetch the top comment text for each submission (can slow things)
 FETCH_TOP_COMMENT = True
@@ -48,13 +57,28 @@ TOP_COMMENT_MAX_CHARS = 500
 # Small delay between comment fetches to be polite (seconds)
 COMMENT_FETCH_DELAY = 0.08
 
+def _country_for_subreddit(sub):
+    """Return 'India' or 'Japan' or 'unknown' based on subreddit name lists."""
+    name = sub.lower()
+    if name in (s.lower() for s in INDIA_SUBREDDITS):
+        return "India"
+    if name in (s.lower() for s in JAPAN_SUBREDDITS):
+        return "Japan"
+    # heuristic: if subreddit name contains 'japan' etc.
+    if "japan" in name or "tokyo" in name or "osaka" in name:
+        return "Japan"
+    # else default to India if in original India list strings
+    for s in INDIA_SUBREDDITS:
+        if s.lower() in name:
+            return "India"
+    return "unknown"
 
 def scrape_posts(limit_per_sub=DEFAULT_LIMIT_PER_SUB, fetch_top_comment=FETCH_TOP_COMMENT):
     """
     Scrape posts from SUBREDDITS for KEYWORDS over TIME_FILTER.
     Returns a pandas DataFrame.
     """
-    one_month_ago = datetime.now(timezone.utc) - timedelta(days=30)
+    one_week_ago = datetime.now(timezone.utc) - timedelta(days=7)
     seen_ids = set()
     posts = []
 
@@ -64,6 +88,8 @@ def scrape_posts(limit_per_sub=DEFAULT_LIMIT_PER_SUB, fetch_top_comment=FETCH_TO
         except Exception as e:
             print(f"[WARN] could not open subreddit {sub}: {e}")
             continue
+
+        country_hint = _country_for_subreddit(sub)
 
         for keyword in KEYWORDS:
             try:
@@ -112,12 +138,13 @@ def scrape_posts(limit_per_sub=DEFAULT_LIMIT_PER_SUB, fetch_top_comment=FETCH_TO
                                     top_comment_text = top_comment_text[:TOP_COMMENT_MAX_CHARS]
                         except Exception:
                             top_comment_text = None
-                        # be polite
+                        # polite delay
                         time.sleep(COMMENT_FETCH_DELAY)
 
                     posts.append({
                         "date": post_time,
                         "subreddit": sub,
+                        "country": country_hint,
                         "text": text_combined,
                         "url": url,
                         "reddit_id": pid,
@@ -135,7 +162,7 @@ def scrape_posts(limit_per_sub=DEFAULT_LIMIT_PER_SUB, fetch_top_comment=FETCH_TO
 
     # Force correct columns (even if posts empty)
     columns = [
-        "date", "subreddit", "text", "url", "reddit_id",
+        "date", "subreddit", "country", "text", "url", "reddit_id",
         "reddit_score", "reddit_num_comments", "reddit_upvote_ratio",
         "reddit_is_gallery", "reddit_is_video", "reddit_created_utc",
         "reddit_top_comment"

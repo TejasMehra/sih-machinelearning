@@ -1,219 +1,102 @@
 # reddit_engagement.py
 """
-Reddit Engagement Enrichment Module
+Simple reddit engagement enrichment utility.
 
-Adds the following columns to your DataFrame:
- - reddit_score
- - reddit_num_comments
- - reddit_upvote_ratio
- - reddit_age_days
- - reddit_top_comment (optional)
- - reddit_engagement_score  (0 to 1 normalized)
-
-This module safely:
- - extracts Reddit post IDs from many URL formats
- - calls Reddit API through PRAW
- - caches results to avoid repeated fetches
- - handles errors without breaking the pipeline
+- enrich_reddit_engagement(df) will add/update:
+  reddit_score, reddit_num_comments, reddit_upvote_ratio, reddit_engagement_score
+Cache stored in reddit_engagement_cache.json to reduce API calls.
 """
-
 import os
 import json
 import time
-import math
-import pandas as pd
-from datetime import datetime, timezone
 import praw
-from praw.exceptions import RedditAPIException
+import pandas as pd
 
-# -------------------------------
-# Read environment variables
-# -------------------------------
-REDDIT_CLIENT_ID = os.getenv("REDDIT_CLIENT_ID", "OZBxt7cmjKLPynXnPrJZ3w")
-REDDIT_SECRET = os.getenv("REDDIT_SECRET", "0IiQaVvqF_1BYuDB-BTCVDBDwZaWpQ")
-REDDIT_USER = os.getenv("REDDIT_USER", "tejasmehra04")
-REDDIT_PASS = os.getenv("REDDIT_PASS", "tejmeh04")
-REDDIT_UA = "SIH Engagement Fetcher by /u/{}".format(REDDIT_USER)
+from datetime import datetime, timezone
 
-# -------------------------------
-# Create PRAW client
-# -------------------------------
+# PRAW from env (same defaults as scraper)
 reddit = praw.Reddit(
-    client_id=REDDIT_CLIENT_ID,
-    client_secret=REDDIT_SECRET,
-    username=REDDIT_USER,
-    password=REDDIT_PASS,
-    user_agent=REDDIT_UA
+    client_id=os.getenv("REDDIT_CLIENT_ID", "OZBxt7cmjKLPynXnPrJZ3w"),
+    client_secret=os.getenv("REDDIT_CLIENT_SECRET", "0IiQaVvqF_1BYuDB-BTCVDBDwZaWpQ"),
+    username=os.getenv("REDDIT_USERNAME", "tejasmehra04"),
+    password=os.getenv("REDDIT_PASSWORD", "tejmeh04"),
+    user_agent=os.getenv("REDDIT_USER_AGENT", "SIHFloodScraper by /u/tejasmehra04"),
+    check_for_async=False
 )
 
-# -------------------------------
-# Extract Reddit ID from URL
-# -------------------------------
-def extract_reddit_id(url: str):
-    """
-    Extracts Reddit submission ID from:
-    - https://www.reddit.com/r/.../comments/<id>/...
-    - https://redd.it/<id>
-    - https://v.redd.it/<id>  (VIDEO POSTS DO NOT RETURN METRICS)
-    """
-    if not isinstance(url, str) or url.strip() == "":
-        return None
+CACHE_PATH = "reddit_engagement_cache.json"
+FETCH_DELAY = 0.08
 
-    url = url.strip()
-
-    # Format: https://www.reddit.com/r/sub/comments/POSTID/
-    if "comments" in url:
-        parts = url.split("/")
+def _load_cache():
+    if os.path.exists(CACHE_PATH):
         try:
-            idx = parts.index("comments")
-            return parts[idx + 1]
+            with open(CACHE_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
         except Exception:
-            return None
+            return {}
+    return {}
 
-    # Format: https://redd.it/<id>
-    if "redd.it" in url:
-        try:
-            return url.rstrip("/").split("/")[-1]
-        except Exception:
-            return None
-
-    # Format: https://v.redd.it/<id>
-    # NOTE: Reddit API does NOT return submission info for v.redd.it links.
-    if "v.redd.it" in url:
-        return None  # skip these
-
-    return None
-
-
-# -------------------------------
-# Compute normalized engagement score
-# -------------------------------
-def compute_reddit_score(upvotes, comments, ratio, age_days):
-    """
-    Weighted scoring function:
-    50% → normalized upvotes
-    30% → normalized comments
-    20% → upvote ratio
-    Age penalty applied (newer posts have higher weight)
-    """
-
+def _save_cache(cache):
     try:
-        up_n = min(upvotes, 3000) / 3000
-        c_n = min(comments, 2000) / 2000
-        age_factor = max(0.15, 1 / (1 + age_days))  # decreases relevance for old posts
-
-        return float(
-            (0.5 * up_n + 0.3 * c_n + 0.2 * ratio) * age_factor
-        )
-    except Exception:
-        return 0.0
-
-
-# -------------------------------
-# Load & Save cache
-# -------------------------------
-def load_cache(path):
-    if not os.path.exists(path):
-        return {}
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return {}
-
-def save_cache(path, data):
-    try:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2)
+        with open(CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
     except Exception:
         pass
 
+def _compute_score(score, num_comments, upvote_ratio):
+    # tunable formula: score + 2*comments + 10*upvote_ratio
+    try:
+        a = float(score) if score is not None else 0.0
+        b = float(num_comments) if num_comments is not None else 0.0
+        c = float(upvote_ratio) if upvote_ratio is not None else 0.0
+        return a + (b * 2.0) + (c * 10.0)
+    except Exception:
+        return 0.0
 
-# -------------------------------
-# Main enrichment function
-# -------------------------------
-def enrich_with_reddit_engagement(df, url_col="url", subreddit_col="subreddit",
-                                  cache_path="reddit_cache.json",
-                                  rate_delay=0.12, compute_score=True):
-
+def enrich_reddit_engagement(df: pd.DataFrame, reddit_id_col="reddit_id"):
     df = df.copy()
-    cache = load_cache(cache_path)
+    cache = _load_cache()
+    enriched_rows = 0
 
-    df["reddit_score"] = 0
-    df["reddit_num_comments"] = 0
-    df["reddit_upvote_ratio"] = 0.0
-    df["reddit_age_days"] = None
-    df["reddit_top_comment"] = ""
+    # ensure columns exist
+    for c in ("reddit_score", "reddit_num_comments", "reddit_upvote_ratio", "reddit_engagement_score"):
+        if c not in df.columns:
+            df[c] = None
 
-    results = {}
-
-    for idx, row in df.iterrows():
-        url = str(row.get(url_col, "")).strip()
-        post_id = extract_reddit_id(url)
-
-        if not post_id:
-            continue  # skip non-reddit URLs or v.redd.it
-
-        # use cached value if available
-        if post_id in cache:
-            results[idx] = cache[post_id]
+    for i, rid in enumerate(df[reddit_id_col].fillna("").astype(str)):
+        if not rid or rid.lower() == "nan":
+            # leave as None
             continue
+        if rid in cache:
+            data = cache[rid]
+        else:
+            data = {"score": None, "num_comments": None, "upvote_ratio": None}
+            try:
+                submission = reddit.submission(id=rid)
+                # fetch minimal fields
+                data["score"] = getattr(submission, "score", None) or 0
+                data["num_comments"] = getattr(submission, "num_comments", None) or 0
+                data["upvote_ratio"] = getattr(submission, "upvote_ratio", None) or 0.0
+            except Exception:
+                data = {"score": None, "num_comments": None, "upvote_ratio": None}
+            cache[rid] = data
+            time.sleep(FETCH_DELAY)
 
-        # fetch from Reddit API
-        try:
-            submission = reddit.submission(id=post_id)
+        score = data.get("score", None)
+        num_comments = data.get("num_comments", None)
+        upvote_ratio = data.get("upvote_ratio", None)
+        df.at[i, "reddit_score"] = score
+        df.at[i, "reddit_num_comments"] = num_comments
+        df.at[i, "reddit_upvote_ratio"] = upvote_ratio
+        df.at[i, "reddit_engagement_score"] = _compute_score(score, num_comments, upvote_ratio)
+        enriched_rows += 1
 
-            up = submission.score or 0
-            nc = submission.num_comments or 0
-            ratio = submission.upvote_ratio or 0.0
-
-            created = datetime.fromtimestamp(submission.created_utc, tz=timezone.utc)
-            age_days = (datetime.now(timezone.utc) - created).total_seconds() / 86400
-
-            top_comment = ""
-            submission.comment_sort = "top"
-
-            submission.comments.replace_more(limit=0)
-            if len(submission.comments) > 0:
-                top_comment = submission.comments[0].body[:500]
-
-            info = {
-                "reddit_score": up,
-                "reddit_num_comments": nc,
-                "reddit_upvote_ratio": ratio,
-                "reddit_age_days": round(age_days, 2),
-                "reddit_top_comment": top_comment
-            }
-
-            cache[post_id] = info
-            results[idx] = info
-
-            time.sleep(rate_delay)
-
-        except Exception:
-            continue
-
-    # apply results to df
-    for idx, info in results.items():
-        for k, v in info.items():
-            df.at[idx, k] = v
-
-    # compute engagement score
-    if compute_score:
-        scores = []
-        for idx, row in df.iterrows():
-            s = compute_reddit_score(
-                row.get("reddit_score", 0),
-                row.get("reddit_num_comments", 0),
-                row.get("reddit_upvote_ratio", 0.0),
-                row.get("reddit_age_days", 1) or 1
-            )
-            scores.append(s)
-
-        df["reddit_engagement_score"] = scores
-
-    # save cache
-    save_cache(cache_path, cache)
-
-    print("[OK] Reddit engagement enrichment complete. Cached:", len(cache))
+    _save_cache(cache)
     return df
+
+if __name__ == "__main__":
+    # quick local smoke test
+    df = pd.DataFrame({
+        "reddit_id": ["", ""]
+    })
+    print(enrich_reddit_engagement(df).to_csv(index=False))

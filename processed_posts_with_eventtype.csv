@@ -1,81 +1,287 @@
-﻿platform,eventType,latitude,longitude,text,source,url,reddit_score,reddit_num_comments,reddit_upvote_ratio,reddit_engagement_score,reddit_top_comment,yt_view_count,yt_like_count,yt_comment_count,engagementScore,postTimestamp,collectedAt,keywords,keywords_list,hazard_tags,raw
-reddit,storm,12.9767936,77.590082,"Now you can walk in a storm water drain (Rajakaluve) in Bengaluru! Wish this can be replicated across Bangalore, we need walkable spaces. Green spaces. Clean spaces. Such a simple but brilliant change. Kudos to everyone involved!",reddit_api,https://youtu.be/EkYeW4qkDr0?si=_d5WL4cvmuHKoTWg,0,0,0.0,0.0,,0,0,0,0.0,2025-11-10T04:56:13Z,2025-12-08T19:34:33Z,"storm, walk storm, Rajakaluve, Bengaluru, Bangalore","['storm', 'walk storm', 'Rajakaluve', 'Bengaluru', 'Bangalore']",['storm'],"{'original_subreddit': 'Bangalore', 'original_reddit_id': '1ot4zx8', 'raw_url': 'https://youtu.be/EkYeW4qkDr0?si=_d5WL4cvmuHKoTWg'}"
+﻿platform,eventType,latitude,longitude,text,source,url,likes,comments,shares,upvoteRatio,engagementScore,postTimestamp,collectedAt,keywords,keywords_list,hazard_tags,raw
+reddit,flood,19.054999,72.8692035,"How come every winter BMC starts digging up roads This is Jogeshwari btw, but honestly this is half of Mumbai at this point.
+
+Winter comes → BMC suddenly remembers “pre-monsoon work” → roads get dug up → work continues well into monsoon → city floods anyway → monsoon ends → they start digging again.
+
+I’m genuinely trying to understand this pattern.
+
+What exactly is happening here?  
+Is this drainage work? Cable work? Metro spillover? Road relaying? Or just a yearly ritual at this point?
+
+Because if the goal is “before monsoon prep,” it clearly never *finishes* before monsoon. And if the goal is flood prevention… well, we all saw how that went.
+
+So what is the actual logic or plan behind this? Why does the same stretch of road get dug up multiple times a year?  
+Would love if someone who actually knows the backend process can explain what’s really happening.",reddit_api,https://i.redd.it/ilh5k2u9d55g1.png,,102,,1.0,921.0,2025-12-04T08:24:57+00:00,2025-12-09T09:53:19.987933+00:00,flood,['flood'],['flood'],"{'original_subreddit': 'Mumbai', 'original_reddit_id': '1pdurco', 'raw_url': 'https://i.redd.it/ilh5k2u9d55g1.png', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 707, 'reddit_num_comments': 102, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': 'Its not just winters, its all seasons party from BMC', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 921.0}"
+reddit,flood,15.0490757,73.9843088,"Chennai and Monsoon resilience Schools shut, subways flood with sewage, and roads turn into death traps—same story every northeast monsoon. Beyond social media reels of public representatives and bureaucrats  ""reviewing"" situations, has anyone seen actual outcomes like fixed encroachments, desilted canals, or urban planning that works?​
+
+Look at parliamentary democracies like the UK, Canada, and Japan—they elect mayors directly with real power and accountability for city issues like flooding. London's mayor oversees flood defenses; Toronto's handles stormwater; Tokyo's invests in resilient infra without state puppetry. 
+
+In Chennai? The mayor office appears  just a rubber stamp for the CM and family, zero confidence in managing a 12M+ megacity, as floods prove yearly even for a small spell of rains . No direct elections, no skin in the game. Readers, any examples of these elected reps delivering beyond PR stunts? Is it the time for direct mayoral polls with actual authority? Spill the tea/ coffee with murruku.",reddit_api,https://www.reddit.com/r/Chennai/comments/1pd0wmv/chennai_and_monsoon_resilience/,,44,,0.89,234.9,2025-12-03T10:40:50+00:00,2025-12-09T09:53:19.987933+00:00,"flood, flooding, storm, flooding london","['flood', 'flooding', 'storm', 'flooding london']","['flood', 'storm']","{'original_subreddit': 'Chennai', 'original_reddit_id': '1pd0wmv', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pd0wmv/chennai_and_monsoon_resilience/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 138, 'reddit_num_comments': 44, 'reddit_upvote_ratio': 0.89, 'reddit_top_comment': 'i live in a place down south tamil nadu and my area would flood immediately after rains. around 2kms surrounding areas too there would be water stagnated and the water would have nowhere to go. around feb or march they started proper drainage system.  at first we all thought this is gonna be the same usual money grabbing stuff from the govt. because my area comes under dmk mla. but around a week back there were continous rains for about 3 days. there was no stagnation on the first day. second da', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 234.9}"
 reddit,flood,12.3809536,75.0760021,"Chennai storm water drain!! If someone believes Chennai can ever be fully protected from flooding, that’s more fantasy than engineering. In a city like ours, we would need stormwater drains as wide as 3 to 5 metres and rivers expanded to over 300 metres in width and more than 3 metres in depth. There is simply no room for such massive infrastructure in the Chennai we live in today.
 
-Stormwater drains are not miracle solutions that make flooding vanish. Their real function is to minimise the impact and move excess water out quickly once the heavy rain stops. During sudden cloudbursts or long spells of intense rainfall, urban flooding is unavoidable. But with a well designed drainage system, the water will recede faster and the overall damage will be much lower. That’s the truth we need to accept.",reddit_api,https://www.reddit.com/r/Chennai/comments/1pbzwtw/chennai_storm_water_drain/,70,23,0.89,0.0289675,"Chennai is run by Jokers. New plots and layouts are coming up with 24 ft wide roads only to be encroached by 4ft on either sides for ramp. So just 16ft wide nett.  We need electric poles, sewage, storm water drain, road shoulder, and other utilities fighting for 16ft width. 
+Stormwater drains are not miracle solutions that make flooding vanish. Their real function is to minimise the impact and move excess water out quickly once the heavy rain stops. During sudden cloudbursts or long spells of intense rainfall, urban flooding is unavoidable. But with a well designed drainage system, the water will recede faster and the overall damage will be much lower. That’s the truth we need to accept.",reddit_api,https://www.reddit.com/r/Chennai/comments/1pbzwtw/chennai_storm_water_drain/,,23,,0.89,126.9,2025-12-02T05:09:53+00:00,2025-12-09T09:53:19.987933+00:00,"flood, flooding, cloudburst, storm, water, stormwater drains","['flood', 'flooding', 'cloudburst', 'storm', 'water', 'stormwater drains']","['flood', 'cloudburst', 'storm', 'water_supply']","{'original_subreddit': 'Chennai', 'original_reddit_id': '1pbzwtw', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pbzwtw/chennai_storm_water_drain/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 72, 'reddit_num_comments': 23, 'reddit_upvote_ratio': 0.89, 'reddit_top_comment': 'Chennai is run by Jokers. New plots and layouts are coming up with 24 ft wide roads only to be encroached by 4ft on either sides for ramp. So just 16ft wide nett.\xa0 We need electric poles, sewage, storm water drain, road shoulder, and other utilities fighting for 16ft width.\xa0\n\n\nAt least the new layouts have to account for modern needs and basic utilities. All those Chennai master plan are jokes on us\xa0', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 126.9}"
+reddit,storm,12.9947654,80.1993715,What's up with the MRTS Velachery to St. Thomas Mount extension? I read a few weeks ago that there was supposed to be an EMU trial run on Nov 30. Then the cyclone happened. Does anyone know if that trial run happened successfully? Any idea of when the extended service will start?,reddit_api,https://www.reddit.com/r/Chennai/comments/1pgsd7s/whats_up_with_the_mrts_velachery_to_st_thomas/,,2,,0.76,13.6,2025-12-07T20:15:25+00:00,2025-12-09T09:53:19.987933+00:00,cyclone,['cyclone'],['storm'],"{'original_subreddit': 'Chennai', 'original_reddit_id': '1pgsd7s', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pgsd7s/whats_up_with_the_mrts_velachery_to_st_thomas/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 2, 'reddit_num_comments': 2, 'reddit_upvote_ratio': 0.76, 'reddit_top_comment': 'Trial run successful, Expected to be open by Jan 2026.\nCurrently they are painting interiors on new stations', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 13.6}"
+reddit,storm,19.0611919,72.826748,"Worst service from Shadowfax and TataCliq So on 29Th November I ordered a football cleats/shoes from TataCliq since it was Black Friday sale I got a good deal on adidas predator boots,The Delivery date was December 3. Till December 2 the package tracking updates was f functioning well and I got regular updates, since it was cyclone ditwah on December 3 ,I understood that due to cyclone the delivery got delayed, but it’s been like 4 days now, and there’s no updates on my boots! Their customer care is UNREACHABLE! Atleast I get message of delay from TataCliq , both through WhatsApp and through Instagram. But the Shadowfax company is unreachable, just now I saw other subReddit posts about Shadowfax terrible service! How I wish I got to know that before. How do I solve this issue! I can’t cancel or get a refund also! TataCliq policies. Please help me with a solution. Do not buy from Myntra/Ajio/Taracliq because they sometimes use Shadowfax as delivery partners. Buy from official websites or Amazon",reddit_api,https://www.reddit.com/gallery/1pfueyh,,2,,1.0,27.0,2025-12-06T17:13:47+00:00,2025-12-09T09:53:19.987933+00:00,cyclone,['cyclone'],['storm'],"{'original_subreddit': 'Chennai', 'original_reddit_id': '1pfueyh', 'raw_url': 'https://www.reddit.com/gallery/1pfueyh', 'reddit_is_gallery': True, 'reddit_is_video': False, 'reddit_score': 13, 'reddit_num_comments': 2, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': 'Bro same problem', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 27.0}"
+reddit,storm,12.9284161,80.2549966,"Found lost husky near Olive beach Found a lost husky on the main road near Cholamandal artist village/olive beach!!
 
+Looks like it's in good condition so it probably got lost recently during the cyclone. 
 
-At least the new layouts have to account for modern needs and basic utilities. All those Chennai master plan are jokes on us ",0,0,0,0.0289675,2025-12-02T05:09:53Z,2025-12-08T19:34:33Z,"flood, flooding, cloudburst, storm, water, stormwater drains","['flood', 'flooding', 'cloudburst', 'storm', 'water', 'stormwater drains']","['flood', 'cloudburst', 'storm', 'water_supply']","{'original_subreddit': 'Chennai', 'original_reddit_id': '1pbzwtw', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pbzwtw/chennai_storm_water_drain/'}"
-reddit,flood,13.0554718,80.2639706,"When Will Chennai Be Storm-Resilient? 😡 Roads flooded in Royapettah, OMR, Anna Nagar .Waterlogging everywhere from Cyclone Ditwah remnants. Power outages hitting hard too**.** 
+I'm scared it'll get hit by passing vehicles.",reddit_api,https://www.reddit.com/r/Chennai/comments/1pcrwla/found_lost_husky_near_olive_beach/,,11,,0.97,58.7,2025-12-03T02:16:28+00:00,2025-12-09T09:53:19.987933+00:00,"cyclone, cyclone scared","['cyclone', 'cyclone scared']",['storm'],"{'original_subreddit': 'Chennai', 'original_reddit_id': '1pcrwla', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pcrwla/found_lost_husky_near_olive_beach/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 27, 'reddit_num_comments': 11, 'reddit_upvote_ratio': 0.97, 'reddit_top_comment': 'https://preview.redd.it/5isftx2xy05g1.jpeg?width=1164&format=pjpg&auto=webp&s=9cb7a05cf844585cee022cb45b218e867737e3df', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 58.7}"
+reddit,flood,22.3511148,78.6677428,"India approved overflight clearance within hours for Pakistan’s humanitarian aid flight to flood-hit Sri Lanka, ANI reported—countering Pakistani media claims that New Delhi had denied airspace access. Officials said the request was fast-tracked due to the urgent relief mission. The clarification rejected online claims that India had refused airspace access, prompting New Delhi to assert that it had, in fact, acted expeditiously due to the urgent nature of the mission.
 
-**Not high tide, just moderate rain (3-5cm avg), yet chaos.​**
+According to Indian officials, Pakistan submitted its formal request at around 1:00 PM (IST) on 1 December seeking same-day permission to fly over Indian airspace. The clearance was issued four hours later.",reddit_api,https://i.redd.it/i23ze8wefr4g1.png,,18,,0.94,106.4,2025-12-02T09:30:24+00:00,2025-12-09T09:53:19.987933+00:00,flood,['flood'],['flood'],"{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1pc46uh', 'raw_url': 'https://i.redd.it/i23ze8wefr4g1.png', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 61, 'reddit_num_comments': 18, 'reddit_upvote_ratio': 0.94, 'reddit_top_comment': 'And that aid had expired products', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 106.4}"
+reddit,storm,28.5938052,77.1910425,"Aleema Khan, sister of jailed former PM Imran Khan, has ignited a political storm, calling Pakistan’s army chief Asim Munir a “radicalised Islamist” who “yearns for war with India.”",reddit_api,https://www.reddit.com/gallery/1pd0kj2,,0,,1.0,30.0,2025-12-03T10:19:59+00:00,2025-12-09T09:53:19.987933+00:00,storm,['storm'],['storm'],"{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1pd0kj2', 'raw_url': 'https://www.reddit.com/gallery/1pd0kj2', 'reddit_is_gallery': True, 'reddit_is_video': False, 'reddit_score': 20, 'reddit_num_comments': 0, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': None, 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 30.0}"
+reddit,storm,12.9767936,77.590082,Cold wave grips Bengaluru — Cyclone Ditwah’s impact brings a chilly twist to winter.,reddit_api,https://v.redd.it/5kn1drnefx4g1,,0,,1.0,11.0,2025-12-03T05:40:56+00:00,2025-12-09T09:53:19.987933+00:00,cyclone,['cyclone'],['storm'],"{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1pcw2bp', 'raw_url': 'https://v.redd.it/5kn1drnefx4g1', 'reddit_is_gallery': False, 'reddit_is_video': True, 'reddit_score': 1, 'reddit_num_comments': 0, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': None, 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 11.0}"
+reddit,tsunami,36.6535146,138.1888406,Japan hit by 7.5 quake near Aomori; 70-cm tsunami waves and 20+ injuries reported as Pacific towns assess damage.,reddit_api,https://v.redd.it/rwfwg935o46g1,,0,,1.0,12.0,2025-12-09T07:17:29+00:00,2025-12-09T09:53:19.987933+00:00,"tsunami, quake, cm tsunami","['tsunami', 'quake', 'cm tsunami']","['tsunami', 'earthquake']","{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1pi18ok', 'raw_url': 'https://v.redd.it/rwfwg935o46g1', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 2, 'reddit_num_comments': 0, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': 'Hamare india mei to sab kuch barbaad. Already ho chuka hota 😅', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 12.0}"
+reddit,flood,22.3511148,78.6677428,Cyclone Ditwah reminds us that floods remain one of India’s Deadliest Natural Hazards,reddit_api,https://i.redd.it/2tzw5p57id5g1.png,,0,,1.0,12.0,2025-12-05T12:05:18+00:00,2025-12-09T09:53:19.987933+00:00,"flood, cyclone, floods remain, floods, cyclone ditwah","['flood', 'cyclone', 'floods remain', 'floods', 'cyclone ditwah']","['flood', 'storm']","{'original_subreddit': 'IndiaWeather', 'original_reddit_id': '1petd4u', 'raw_url': 'https://i.redd.it/2tzw5p57id5g1.png', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 2, 'reddit_num_comments': 0, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': None, 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 12.0}"
+reddit,tsunami,36.6535146,138.1888406,"7.2 Earthquake in Aomori. Tsunami Warning. Sorry no news link. Stay safe everyone.
 
-**Do our policy makers really care beyond  monsoon  PR on instagram and X?** 
+Edit 1: Upgraded to 7.6
 
-Same clogged drains, encroachments since 2015. Schools shut, flights canceled and zero real fixes",reddit_api,https://www.reddit.com/r/Chennai/comments/1pbase7/when_will_chennai_be_stormresilient/,30,20,0.92,0.028800000000000003,After they tell us what they did with 4000 crores.,0,0,0,0.028800000000000003,2025-12-01T11:51:14Z,2025-12-08T19:34:33Z,"flood, flooded, waterlogging, storm, cyclone, Will Chennai Be","['flood', 'flooded', 'waterlogging', 'storm', 'cyclone', 'Will Chennai Be']","['flood', 'storm']","{'original_subreddit': 'Chennai', 'original_reddit_id': '1pbase7', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pbase7/when_will_chennai_be_stormresilient/'}"
-reddit,flood,13.0428296,80.2270184,Guys are there any flood alerts now in chennai My friend had received message saying that people avoid or evacuate from lowlying areas. He is in west mambalam.,reddit_api,https://www.reddit.com/r/Chennai/comments/1pb4xus/guys_are_there_any_flood_alerts_now_in_chennai/,19,11,0.91,0.028022500000000002,"no only low-lying areas will be filled, but not any warning this cyclone is weak and will give light to moderate rains but it will do it continuously. so yeah don't worry definitely there will be no flood",0,0,0,0.028022500000000002,2025-12-01T05:52:16Z,2025-12-08T19:34:33Z,"flood, west mambalam","['flood', 'west mambalam']",['flood'],"{'original_subreddit': 'Chennai', 'original_reddit_id': '1pb4xus', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1pb4xus/guys_are_there_any_flood_alerts_now_in_chennai/'}"
-reddit,flood,6.9010776,79.85901,"Planning a trip to Chennai from Sri Lanka this season — how’s the weather now? I’m planning to visit **Chennai from Sri Lanka soon**, but I’m a bit worried about the **current weather conditions**. I’ve been hearing mixed things about rain, flooding, and unpredictable conditions this time of the year.
+Edit 2: Links 
 
-For anyone living in Chennai or recently visited:
+/u/Snoo10359 
 
-* How is the **rain situation** right now?
-* Any **flooding** or major delays in the city?
-* Is it still manageable for tourists to travel around?
-* Would you recommend visiting now, or better to wait?
+https://www3.nhk.or.jp/nhkworld/en/live_tv/
 
-I’d really appreciate any updates or advice from locals or travelers.  
-Thanks in advance! 🙏",reddit_api,https://www.reddit.com/r/Chennai/comments/1p9l3pv/planning_a_trip_to_chennai_from_sri_lanka_this/,1,17,0.56,0.017207500000000004,Tom heavy rain expected.,0,0,0,0.017207500000000004,2025-11-29T09:49:03Z,2025-12-08T19:34:33Z,"flood, flooding, Chennai, Sri Lanka","['flood', 'flooding', 'Chennai', 'Sri Lanka']",['flood'],"{'original_subreddit': 'Chennai', 'original_reddit_id': '1p9l3pv', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1p9l3pv/planning_a_trip_to_chennai_from_sri_lanka_this/'}"
-reddit,unknown,13.0734496,80.1948363,Poor lights in damaged roads the area near Koyambedu which is under massive construction for metro have no street lights working. roads damaged due to rain or thats how they were built- it’s very risky to travel and with dust everywhere it’s unsafe to travel or even walk in that area,reddit_api,https://www.reddit.com/r/Chennai/comments/1p4p1hv/poor_lights_in_damaged_roads/,9,0,0.91,0.027525000000000004,,0,0,0,0.027525000000000004,2025-11-23T15:11:31Z,2025-12-08T19:34:33Z,"Koyambedu, metro","['Koyambedu', 'metro']",[],"{'original_subreddit': 'Chennai', 'original_reddit_id': '1p4p1hv', 'raw_url': 'https://www.reddit.com/r/Chennai/comments/1p4p1hv/poor_lights_in_damaged_roads/'}"
-reddit,storm,25.6440845,85.906508,"Rohini Acharya, already at the centre of a storm over her explosive accusations against brother Tejashwi Yadav and his aides, released a video on Tuesday showing her phoning Bihar journalist Kanhaiya Bhelari and demanding he explain remarks .",reddit_api,https://www.reddit.com/gallery/1p0y5p5,0,0,0.0,0.0,,0,0,0,0.0,2025-11-19T04:35:13Z,2025-12-08T19:34:33Z,"storm, Rohini Acharya, Tejashwi Yadav, Bihar, Kanhaiya Bhelari","['storm', 'Rohini Acharya', 'Tejashwi Yadav', 'Bihar', 'Kanhaiya Bhelari']",['storm'],"{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1p0y5p5', 'raw_url': 'https://www.reddit.com/gallery/1p0y5p5'}"
-reddit,storm,12.9767936,77.590082,Cold wave grips Bengaluru — Cyclone Ditwah’s impact brings a chilly twist to winter.,reddit_api,https://v.redd.it/5kn1drnefx4g1,0,0,0.0,0.0,,0,0,0,0.0,2025-12-03T05:40:56Z,2025-12-08T19:34:33Z,"cyclone, wave, Bengaluru, Cyclone Ditwah’s","['cyclone', 'wave', 'Bengaluru', 'Cyclone Ditwah’s']","['storm', 'tsunami', 'high_wave']","{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1pcw2bp', 'raw_url': 'https://v.redd.it/5kn1drnefx4g1'}"
-reddit,storm,6.9010776,79.85901,"Cyclone Ditwa batters Sri Lanka, leaving 50 dead; India rushes emergency aid as major alerts are issued.",reddit_api,https://v.redd.it/b706mbdcc74g1,0,0,0.0,0.0,,0,0,0,0.0,2025-11-29T18:41:43Z,2025-12-08T19:34:33Z,"cyclone, Sri Lanka, India","['cyclone', 'Sri Lanka', 'India']",['storm'],"{'original_subreddit': 'IndiaTodayLIVE', 'original_reddit_id': '1p9wclg', 'raw_url': 'https://v.redd.it/b706mbdcc74g1'}"
-reddit,flood,19.054999,72.8692035,"Reality check of real estate. Bollywood stars selling at losses and unsold inventory. This happened in  past 30 days.
+/u/maruhoi
 
-1)Preity Zinta has sold an apartment in Mumbai's Bandra area for ₹14.08 crore, according to property registration documents accessed by CRE Matrix. Preity Zinta had purchased the same apartment from Keystone Realtors, also known as Rustomjee Group, in October 2023 at ₹17.01 crore
+JMA:
 
-https://www.business-standard.com/india-news/bollywood-star-preity-zinta-buys-flat-in-pali-hills-for-rs-17-crore-123102600186_1.html
+https://www.jma.go.jp/bosai/map.html#7/39.245/138.208/&elem=warn&contents=tsunami&lang=en
 
-https://www.hindustantimes.com/real-estate/mumbai-real-estate-preity-zinta-sells-her-apartment-in-bandra-for-14-08-crore-101764155524189.html.
+NHKWorld
 
-2) Amitabha bachhan sold flats After 13 years, the deal fetched him a 47% profit, translating to a compounded annual growth rate (CAGR) of roughly 3%.
+https://www3.nhk.or.jp/nhkworld/en/news/weather-disaster /tsunami/
 
-https://www.businesstoday.in/personal-finance/real-estate/story/amitabh-bachchans-property-sale-sparks-debate-on-real-estate-returns-3-cagr-in-13-years-isnt-investing-501142-2025-11-06
+NHK World Live(YouTube):
 
-3) bharti singh sold flat. Roi 4.5 % per annum
+https://www.youtube.com/watch?v=f0lYkdA-Gtw
 
-https://www.hindustantimes.com/real-estate/comedian-bharti-singh-sells-goregaon-flat-for-3-75-crore-earning-over-41-roi-in-nine-years-101764403971674.html
+Edit 3: A fire has been reported in Aomori City 
 
-Google everything to fact check if you want.
+Edit 4: Subsequent earthquake advisory in place. 
 
-Some reality check, less than 10% of people in india earn more than 25k per month.
+Off the Coast of Hokkaido and Sanriku Subsequent Earthquake Advisory
 
-Wants like phone, tvs are cheap but, needs like house , family, kids are expensive.
+ If a M7.0 or greater earthquake occurs in or around the probable source region of megaquakes along the Japan and Chishima Trenches, the possibility of a large earthquake is considerd to be relatively high.
+  
+JMA issues Off the Coast of Hokkaido and Sanriku Subsequent Earthquake Advisory in such cases, even though probability based on actual worldwide records is only about 1/100",reddit_api,https://www.reddit.com/r/japan/comments/1phdm3w/72_earthquake_in_aomori_tsunami_warning/,,230,,0.98,2208.8,2025-12-08T14:22:03+00:00,2025-12-09T09:53:19.987933+00:00,"tsunami, tsunami warning, earthquake, quake, subsequent earthquake","['tsunami', 'tsunami warning', 'earthquake', 'quake', 'subsequent earthquake']","['tsunami', 'earthquake']","{'original_subreddit': 'japan', 'original_reddit_id': '1phdm3w', 'raw_url': 'https://www.reddit.com/r/japan/comments/1phdm3w/72_earthquake_in_aomori_tsunami_warning/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 1739, 'reddit_num_comments': 230, 'reddit_upvote_ratio': 0.98, 'reddit_top_comment': ""Dang that's big. I'm in Tokyo but I thought I was just woozy from being sleepy, until it lasted a *really* long time."", 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 2208.8}"
+reddit,tsunami,10.3912785,79.8591744,"Earthquake and Tsunami off the coast of Aomori: Live updates from Yomiuri Shinbun (0.4-0.5m Tsunamis reached Aomori and Iwate, no nuclear power plant abnormalities detected thus far)",reddit_api,https://www.yomiuri.co.jp/national/20251209-GYT1T00001/,,3,,0.91,38.1,2025-12-08T15:53:37+00:00,2025-12-09T09:53:19.987933+00:00,"tsunami, earthquake, quake, earthquake tsunami","['tsunami', 'earthquake', 'quake', 'earthquake tsunami']","['tsunami', 'earthquake']","{'original_subreddit': 'japannews', 'original_reddit_id': '1phfy66', 'raw_url': 'https://www.yomiuri.co.jp/national/20251209-GYT1T00001/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 23, 'reddit_num_comments': 3, 'reddit_upvote_ratio': 0.91, 'reddit_top_comment': ""With all those stupid thinking you know we're heading to a WWIII right ?"", 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 38.1}"
+reddit,tsunami,30.7113411,76.2081167,Strong quake off Aomori.  Initial measurement: 7.2. Tsunami Warnings for Pacific Coast down to Fukushima.,reddit_api,https://www.reddit.com/gallery/1phdpbp,,0,,1.0,30.0,2025-12-08T14:30:30+00:00,2025-12-09T09:53:19.987933+00:00,"tsunami, tsunami warning, quake, tsunami warnings, coast","['tsunami', 'tsunami warning', 'quake', 'tsunami warnings', 'coast']","['tsunami', 'earthquake', 'coastal_current']","{'original_subreddit': 'japannews', 'original_reddit_id': '1phdt69', 'raw_url': 'https://www.reddit.com/gallery/1phdpbp', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 20, 'reddit_num_comments': 0, 'reddit_upvote_ratio': 1.0, 'reddit_top_comment': None, 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 30.0}"
+reddit,earthquake,27.7755045,93.474237,"If a ""worst case scenario"" earthquake hit Tokyo an estimated 18,000 would die and there would be 83 trillion yen in damages. However the death toll estimate has dropped by 5000 and damage by 12 trillion yen since 2013 due to progress in earthquake-proof homes and fire prevention",reddit_api,https://news.yahoo.co.jp/articles/d8fa2b728da5f9e2f3ffa49155edea00b372dc7b,,6,,0.95,58.5,2025-12-06T00:25:31+00:00,2025-12-09T09:53:19.987933+00:00,"earthquake, quake, earthquake proof, earthquake hit","['earthquake', 'quake', 'earthquake proof', 'earthquake hit']",['earthquake'],"{'original_subreddit': 'japannews', 'original_reddit_id': '1pfbdz9', 'raw_url': 'https://news.yahoo.co.jp/articles/d8fa2b728da5f9e2f3ffa49155edea00b372dc7b', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 37, 'reddit_num_comments': 6, 'reddit_upvote_ratio': 0.95, 'reddit_top_comment': 'Same news popup every year and there is nothing anyone can do but to have an emergency kit at home .', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 58.5}"
+reddit,storm,34.4930412,133.3669846,"Trip Report: November 9-30, Hiroshima-Tokyo Corridor + Matsuyama/Kanazawa/Takayama Hey everyone,
 
-Inflation in reality is 10-13% per annum. Dal price went from inr 50 to 120 per kg in a decade. How many people gets salary hikes of 10% per annum? We are getting poorer in long term. We are modern day slaves working oligarchy. Can't you see 🙈? How many people takes this in consideration before making expensive purchases.
+ 
 
-Metro Cities in india have real estate as expensive as nyc, london but, average salary there is 15x compared to India. This is not sustainable.
+I just got back from a 3 week solo trip in Japan, which includes the golden route with a few detours here-and-there: Tokyo → Matsuyama → Miyajima → Hiroshima → Osaka → Nara → Kyoto → Takayama → Kanazawa → Tokyo, with day trips speckled in there. My plan was to move around a lot -- I was originally going to make some detours for some concerts -- so I just had a carry-on size backpack with me.
 
-Don't be emotional about home buying and kids. 90%+ people in India now can't afford house and kids, that's reality 😔. 
+ 
 
-Most people online online are idiots who are discussing about buying 3 bhk at 30 years loan. Put every penny in it. No diversified investment or safety net. Just gambling like idiots. 30 years you can lose your job or get bed ridden, what then ? And what is the problems with buying 1 bhk ? There was post in mumbai sub about iitian losing job and funds get drained due to home emis . People have memory of va fish and live with head buried in the sand. Here another reality -
+I had originally posted my itinerary here:  [https://www.reddit.com/r/JapanTravel/comments/1nncj4p/itinerary\_check\_22\_day\_november\_930/](https://www.reddit.com/r/JapanTravel/comments/1nncj4p/itinerary_check_22_day_november_930/)
 
-https://www.google.com/amp/s/www.hindustantimes.com/trending/us/microsoft-layoff-leaves-pakistani-origin-techie-in-texas-with-only-10-000-in-savings-risk-of-losing-his-home-101756770915711-amp.html
+ 
 
-Also, every Indian city has horrible aqi, floods in rain, water shortage in summer, bad electric supply, overpriced education and every life necessity. Why would you invest 3 crore + in this. Why not buy golden visa of other countries and move there like Dubai, eu. Or Google fire. Invest everything, retire to a cheaper town and live on the interest alone ?? Start small business with 5% of capital? 3 crore investment with even 15 % per annum will be 45 lakhs. That is enough to live in Uttarakhand, himachal pradesh or coonoor etc. You can live Good life and still save half of the interest generated.
+**Tokyo + Yokohama:** November 9, 2025 - November 12, 2025
 
+I arrived at Narita at 12:45PM. After customs, sorting out my JP phone number and bidding on a few more concerts, I decided to head to my accommodations near Kannai, Yokohama to drop off luggage. I wasn’t sure about concert bag policies in Japan. It’s actually pretty relaxed, and there are lockers in the venue. I went straight to the concert afterward at Yokohama Arena. After the concert, I went back to Yokohama and ate at a random sutadon restaurant (Namara Umaissyo!)
 
+ 
 
-India real estate unsold inventory. Little glimpse.
+The following day was an exploration day: I started around Kannai station, meandering my way through Shinko and Minatomirai, and eventually finding my way to Yokohama Station. The area has an interesting mix of architecture. Rinko Park was a really nice, peaceful spot. I also dipped into the Pokémon Center. Once I reached Yokohama Station, I took the train to the Shin-Yokohama Ramen Museum. The museum was pretty small. I opted not to do the ramen course, but sampled a few different bowls downstairs. Afterward, I took the train back to Kannai Station. I meandered through Chinatown to Yokohamabashi dori shopping district and back up toward Bashamichi Station. I stopped for a flight at the Yokohama brewery, and then went to find food at a local izakaya (炭火ノ串や。ニューハカタスタイル 関内店). After dinner, I walked around Isezakichō, made my way back to the Red Brick Warehouse, Akarenga Park and Zou-no-hana Park before calling it a night. The area around the water was really nice for an evening stroll.
 
-Developer Unsold inventory (value / area) Date / context Source
+ 
 
-Sobha Ltd ₹13,000 crore (unsold properties worth) Q2 / Oct-2025 analyst call / press coverage. 
-Godrej Properties ~₹21,000 crore (unsold inventory planned to be liquidated) CRISIL rationale (June 20, 2025). 
-DLF Ltd Surplus cash from launched-but-unsold inventory ₹22,350 crore (company metric) DLF investor presentation — as on 30-Jun-2025 (Q1FY26 presentation). 
-Oberoi Realty ~₹5,000 crore (management quoted unsold inventory) Q4 FY25 earnings / Apr-29-2025 transcript. 
-Macrotech / Lodha ~₹22,400 crore (unsold residential inventory from ongoing projects) — note: other reports show different snapshots (ICRA/other vintage cites up to ~₹30,900 cr historically) IndiaRatings / 9M FY25 commentary & ratings documents. 
-Prestige Estates Ready unsold ≈ ₹78 bn, Ongoing unsold ≈ ₹268 bn (combined ≈ ₹346 bn / ₹34,600 crore) — company's investor presentation / disclosures (figures as reported at Dec-24 snapshot). Investor presentation / Q2/H1 FY25 materials (figures shown as of Dec-24). 
-Kolte-Patil Developers ~3.5–4.0 million sq.ft unsold (company disclosures) — value ~₹2,500 crore (reported in transcripts/analyst notes). Company investor materials / rating rationale (Mar-2025 / Q1-2026 transcripts). 
-Mahindra Lifespace (MLDL) Unsold inventory ~₹3,180 crore (analyst note / firm briefing — various channel mentions of unsold phases totalling several thousand crores). Research / earnings highlights (Feb-Apr 2025 research notes). 
-Puravankara Unsold inventory ≈ ₹13,625–14,257 crore (company disclosures: unsold inventory and cost-to-complete lines in investor filings). Puravankara investor / quarterly filings (Q3/Q4 FY24/25 filings). 
-Sunteck Realty Ready unsold ~₹1,200 cr; ongoing ~₹1,600–1,700 cr (total ≈ ₹2,800–2,900 cr) Company earnings call / investor presentation (Aug-2024 / Q1-2025 transcript).l",reddit_api,https://www.reddit.com/r/IndiaSpeaks/comments/1pc4tat/reality_check_of_real_estate_bollywood_stars/,157,23,0.94,0.0326425,Apartments in India are a long ponzi to convert black to white with retail buyers being the bagholders. The great losers in this musical chairs. That includes all the above mentioned celebrities. Of course all your examples are of Bombay where reportedly upto 50% of price is paid towards bribes.,0,0,0,0.0326425,2025-12-02T10:11:11Z,2025-12-08T19:34:33Z,"flood, water shortage, fish, ration, shortage, rice","['flood', 'water shortage', 'fish', 'ration', 'shortage', 'rice']","['flood', 'water_supply', 'food']","{'original_subreddit': 'IndiaSpeaks', 'original_reddit_id': '1pc4tat', 'raw_url': 'https://www.reddit.com/r/IndiaSpeaks/comments/1pc4tat/reality_check_of_real_estate_bollywood_stars/'}"
+The third day, I went directly to Ueno Station. I was headed to Tokyo Dome for a concert, so I just slowly made my way, exploring the streets. I walked through park of Ueno Park, Ameyoko Shopping Street, 2k540 Aki-Oka and Electric Town toward Akihabara Station. The park is a really nice reprieve from the hustle-and-bustle of the surround area, and I stopped by Izuei for an eel lunch before leaving the area. Akihabara was a lot quieter than I was expecting. Enroute to the Dome, I unexpectedly ended up at the Kanda Myoujin Shrine and the Origami Museum. After the concert, I took a subway back to Ueno, grabbed a bowl of duck ramen at Ramen Kamo to Negi Ueno Okachimachi and then headed back to Yokohama.
+
+ 
+
+The last day I flew out early, so I just packed up and headed directly to Haneda Airport. (I decided to forfeit the second concert day.)
+
+ 
+
+**Matsuyama:** November 12, 2025 - November 14, 2025
+
+ 
+
+After arriving at the Matsuyama Airport, I went directly to Dōgo Onsen area. I grabbed a quick inari snack at a small shop near the station (Dogo Inari Sushi Yunoya ). (It was about to open and there was already a line around the corner, so it left me curious -- definitely worth it!) I went for a soak at the onsen, and had tea and treats in the relaxation room. There’s also an area that was used by the old royalty, so it was neat to see some of the history as well. It was super peaceful and worth it. I’m glad I went at that time, since there was a large line-up later in the day. Afterward, I wanted to just explore the area. At the stores, I grabbed a quick botchan dango snack (my botchan dango 30) and orange flight (愛媛の食卓1970). I walked through Dogo Park, went up to the observation deck, down to Ishite Temple, through the back trails to Isaniwa Shrine and then Hogon Temple. Ishite Temple is nestled in a forest, so it was a nice place to stop and take in the environment. I grabbed a quick yakimochi snack (三好本舗) and stopped at Dogoichie to try some local sake. There wasn’t much else in that area for me, so I walked toward the area around Okkaido Shopping Steet. I had taimeshi for dinner at Matsuyama Taimeshi Akiyoshi Honten, which I really enjoyed. After dinner, I took a stroll around the perimeter of the park that surrounds Matsuyama castle, through Shiroyama Park and through the shopping areas before heading back to my accommodations.
+
+ 
+
+The following morning, I walked up to and explored Matsuyama Castle, which is one of the original twelve. I grabbed a quick matcha mochi snack at a nearby shop (霧の森菓子工房 松山店) for a treat on the road. I actually spent way more time at the castle than I was anticipating. The design was pretty neat and the views from up high were great. Afterward, I walked back down through Shiroyama Park and meandered through Sanbancho before having nabyaki udon for lunch at Asahi. I had some spare time, since my concert plans fell through, so I did some random window shopping in the area and walked around the area east of the castle/near Heiwadori-Icchome tram stop. I stopped for a taruto (株六時屋) before heading to Mitsu. I had mitsuhamayaki (a local version of okonomiyaki) for dinner at Miyoshi Mitsu -- a super small local spot, with only a few seats and one menu item on the wall. Everything was closed by that time, but it was still nice to go for an evening stroll and explore the area. I wasn’t sure what to expect here, since it was hard finding information on this place – there were two soy sauce producers that I would have loved to visit.
+
+ 
+
+The last day I left early, so I just took transit and walked to the port. I took a ferry to the Hiroshima port, and another ferry to Itsukushima.
+
+ 
+
+**Itsukushima \[Miyajima\]:** November 14, 2025 - November 15, 2025
+
+ 
+
+When I arrived, it was really close to low-tide, so I headed toward the Itsukushima Shrine Otorii gate. I grabbed a few oysters (grilled and fried from Kakiya) as a snack. They were really good! I also grabbed a curry bread and Momiji manju for the walk up Mount Misen. It was neat to walk up to the gates at low tide, but it was pretty crowded so I didn’t linger. From there, I took the Momijidani course up Mount Misen, walked up to the observatory, down to Miyama Shrine, up to Komagabayashi Peak and then back down the Daishō-in Trail. The trails were pretty easy. It took about 75 minutes to get up to the observatory, including curry pan, and picture and video stops. I ran part of the way from Komagabayashi Peak down through the Daishō-in Trail, so it took about 40 minutes to get back down. Views were worth it! I sat around for over an hour soaking in the views. Once I reached the bottom, I had a late anago lunch at Fujitaya Anagomeshi. I went back to explore the main area in town. I took a break to enjoy a flight at the Miyajima Brewery and another oyster at Kakiya. It was close to high tide, so I went searching for a view of the Otorii gate. (I think I prefer the high tide view better.) I went for another evening stroll, over toward Kiyomori Shrine and into Omoto Park before heading to my accommodations and calling it a night. I had a simple curry dinner at the guest house.
+
+ 
+
+The following day, I visited Itsukushima Jinja, Daishō-in Temple and Henjo Cave in the morning. It was really peaceful in the morning -- I can see why some people prefer to stay here overnight. High tide was in the morning, so that was also a nice bonus! I had an oyster lunch at Yakigaki No Hayashi before heading to Hiroshima via. JR ferry and tram. (Between the oysters and anago, this might have been my favourite food location.)
+
+ 
+
+**Hiroshima + Ōkunoshima:** November 15, 2025 - November 17, 2025
+
+ 
+
+Most of the first day focused around the Peace Memorial Park: I went to the Hiroshima Peace Memorial Museum and Hiroshima National Peace Memorial Hall for the Atomic Bomb Victims. They were both very well curated/displayed. I visited the numerous memorials, and Atomic Bomb Dome. (Funny enough, there was a group of school students at the peace museum and I’m pretty sure it was the same group that was on Itsukushima. I guess it’s a common school trip circuit?) This was the largest part of my Hiroshima visit, and it was definitely worth it. I’d consider going earlier in the day though. It was packed. You pretty much had to shuffle with the crowd. Afterward, I relaxed by the river for a bit before going to a small, local Hiroshima-style okonomiyaki joint (Kanrasha) on the island west of the Peace Park. I stopped by Session’s Brewery for a flight, and then went for a walk in the evening. Hiroshima Castle was really pretty when it was lit up at night, and also a super peaceful area. Conversely, Nagarekawa Dori and Yagenbori Dori were super lively at night! I stopped for a bowl of dan dan noodles at Kunimatsu Nagarekawa before calling it a night.
+
+ 
+
+The following day ended up being a day trip. (Concert plans didn’t work out, so I ended up with an extra day.) I was split between gambling for a rental bike to do the Shimanami Kaido and going to Ōkunoshima. Ultimately, I didn’t want to risk all the travel time and decided to go to Ōkunoshima. Transit was easy. You can take a bus to the ferry terminal, and then hop on the ferry to the island. There’s a small museum on the island, a few ruins and a decent number of bunnies. It was a pretty relaxing way to spend a nice day out, but I think it’s the type of day trip I’d include if this were my 2^(nd) or 3^(rd) time in this area. After returning, I had okonomiyaki at Yagenbori Hassh and went for my evening stroll.
+
+ 
+
+The last day I left early. I just walked to Hiroshima Station, and hopped onto the shinkansen.
+
+ 
+
+**Okayama + Himeji:** November 17, 2025
+
+ 
+
+The travel day to Osaka had a few stops. My first stop was Okayama for the Kōrakuen Garden. I was there for opening, and spent a few hours there -- longer than I was expecting. It turned out to be my favourite garden from this trip. It’s surrounded by a wall of trees and a river, so it felt like a peaceful escape from the city. I also did a quick walk around Okayama Castle. It’s called the crow castle, and the outside looks stunning! I grabbed a kibi dango from Koeidoo before leaving the area.
+
+ 
+
+The second stop was Himeji. Enroute to the castle, I had a fish cheese stick from Yamasa Kamaboko Otemae and a tamago kake gohan with a side of anago from Tamagoya. (I really enjoyed Tamagoya and it’s pretty affordable for a touristy area too. The cheese stick wasn’t my jam, but it’s a pretty popular item.) Himeji Castle, another one of the original twelve, is massive. It was really neat to see and learn the history behind it. It also felt completely different from Matsuyama Castle. There’s a small garden, Koko-en, which I visited as well. I enjoyed parts of it, but it was packed and small, so it wasn’t as enjoyable for me. Afterward, I stopped for a quick coffee, almost toast and cinnamon toast at Hamamoto Coffee before leaving for Osaka.
+
+ 
+
+**Osaka + Sakai:** November 17, 2025 - November 20, 2025
+
+ 
+
+After arriving, I checked in at my accommodations and met someone for dinner. There was an ordering miscommunication, so we had yakiniku at Ginmiya Nishikuten and then paitan ramen at Bokkoshi Ramen. I went for an evening stroll afterward, mainly around the America-mura and Dotonbori area, before calling it a night.
+
+ 
+
+The following day, I went to Sakai with the hopes of picking up a few knives. I visited Takada no Hamono, Baba no Hamono and Konosuke. I was originally planning to visit Ashi no Hamono, but ran out of time/opted for food instead. I also wanted to visit the Sakai Traditional Crafts Museum, but didn’t realize that they were closed one day of the month -- today. In between the knife shops, I went to the Shimano Bike Museum. It was a mix of general bike history, and then a bit about the history of Sakai and local bike manufacturing. Afterward, I took the subway to Nakatsu and had a tonkatsu lunch at New Babe Toyosaki. I meandered my way back south, through Umeda, Nakanoshima, Utsubo Park, Orange Street and America-mura. (I didn’t think about it, but the art museum there looked neat. Definitely on my radar for another time.) I took the subway to Shin-Osaka to meet someone for a sukiyaki dinner at Wadaya Shin-Osaka. After dinner, I took the subway back to Namba and meandered the streets for a few hours. I stopped at Moegi for an Osaka-style okonomiyaki. (I think my preferred style is Hrioshima.) I ended up at a couple parks where the locals would hang out, so it was nice to see that quieter pace of life as well.
+
+ 
+
+The third day I went to Kuromon Market, and then visited Sennichimae Doguyasuji Shopping Street. I decided to go back to Sakai afterward to visit the Sakai Traditional Crafts Museum. The museum is focused on knives, but there were displays on other trades, such as dyed tenugui, seaweed processing, etc. – I really enjoyed it. I had a simple soba lunch at Hiro nearby, and then dropped by Takayuki knife gallery before leaving Sakai. I decided to just explore different areas, so I took the subway to Hanazinokita area. I meandered north, through Shinsekai and other neighbourhoods and visited Osaka castle and the surrounding park before going to grab dinner. (I also grabbed a Takoyaki snack at Jumbo Sohonten.) After walking into three restaurants that are reservation or 2+ people only, I decided to grab dinner at the yakitori chain Torikizoku. After dinner, I took one more walk through the areas surrounding Dotonbori to my accommodations.
+
+ 
+
+The last day I left early, so I just walked to the train station and took it to Nara.
+
+ 
+
+**Nara:** November 20, 2025 - November 21, 2025
+
+ 
+
+After arriving to Nara, I walked through Kōfuku-ji and Noborioji Park to Kasugataisha and Wakamiya Shrine. It’s nestled in the forest and quite nice. It was a really peaceful stroll. It was getting busy by the time I finished, so I decided to take the rear trail to Wakakusayama Hill. It was a really nice view up top! I continued through the rear trails, visited Uguisu Waterfall and the abandoned shrine, and exited through the Kasuga Primeval Forest Trail. Definitely an unexpected treat! I ended up in a slightly more rural/remote area, which was neat to see. I went to Harushika Sake Brewery for a flight, visited the Naramachi Nigiwai-no-le, which is a traditional house, stopped by Nakatanidou for a mochi snack and meandered the area.  I had a tonkatsu dinner at とんかつ清善. Less wandering tonight as I had to find a coin laundry place.
+
+ 
+
+The following morning, I took an early stroll through Kasugataisha Shrine. The calmness of the forest was lovely. Afterward, I visited Todai-ji Temple. I was originally going to skip it, but it’s so commonly recommended that I decided to slide it into the schedule. I’m glad that I did visit it. It’s impressive. During the day, I’d pick Todai-ji Temple. In the morning, I’d pick Kasugataisha  Shrine -- there’s something special about walking through the forest and up to it when there’s no one else there. I left for Uji after finishing at Todai-ji Temple.
+
+ 
+
+**Uji:** November 21, 2025 - November 22, 2025
+
+ 
+
+After arriving at Uji, I went to Nakamura Tokichi Honten to reserve a spot. I walked around the neighourhood for half an hour while I waited. It’s a quaint area. I picked up a couple buns from Mogmog Bakery for my walk later, which ended up being pretty tasty. (I’d go back to that bakery.) I went back to have tencha soba and matcha for lunch. Afterward, I went to Byodo-in Temple and visited Phoenix Hall. There was a museum inside as well. It’s a nice temple to visit.  I spent some time exploring the area afterward: I visited Tō-no-shima Island, Tachibana Island, Uji Shrine, Daikichiyama Observation Deck and Hōjō-in Temple. I also stopped for a matcha at Tsuen near Uji Bridge before going to have a ramen dinner at MENYA INOICHI #3. I took the train to Kyoto afterward.
+
+ 
+
+**Kyoto:** November 22, 2025 - November 24, 2025
+
+ 
+
+After arriving in Kyoto, I went directly to teamLab Biovortex. I had heard mixed reviews of teamLab, but I enjoyed it. I spent sky of 2 hours there and likely could have spent another 30 minutes. It was a nice break from the previous types of sights. I meandered my way back to my accommodations near Nishiki Market. I planned on an early morning, so no late wandering today.
+
+ 
+
+The following morning, I went to Fushimi Inari. I arrived around 7AM. It wasn’t crowded, but there were a decent number of people at the base. It thinned out when you go up. It took me a couple hours to go up, do the upper circuit, visit the observation deck and head back down. This includes waiting out sections of the trail for it to be completely clear for photos. I had a tea ceremony booked, so I decided to do some souvenir shopping while slowly making my way back. I visited Kaikado for a tea caddy, Ichihara Heibei Shōten for chopsticks and Naito Shoten for brushes. I also walked through Nishiki Market before heading to Gion, and Tea Ceremony Camellia FLOWER. The tea ceremony was a nice experience, but not something I would repeat. (Part of it is education/try it yourself.) I did it as an individual so it was a group of random people. Afterward, I tried to walk through Gion but realized it’s too crowded during the day. I went to Butsuden temple, visited the Yamatomichi shop (lightweight hiking gear), had soba lunch at Soba-no-Mi Yoshimura and slowly meandered my way to the southern end of the national garden (veering right to swing by Pontocho Alley) before turning around for the GEAR show. I really enjoyed the show. It’s non-verbal, which made it feel very inclusive. Most of the people were tourists. Afterward, I grabbed a 10 yen coin snack and tonkatsu sandwich for dinner. I took a stroll through the market area and called it a night.
+
+ 
+
+After realizing how busy it gets, I decided to head out early on the third day. I walked along the Shirakawa Canal, through Gion and visited the Yasaka Shrine along the way to Kiyomizu-dera. All of the areas were really nice. I understand why people like it, but I definitely would not try to go during mid day again. Kiyomizu-dera was really nice as well. It’s perched up high and surrounded by trees, so the scenery was lovely with the leaves changing colours. Afterward, I took the train up to Jingu-Marutamachi Station and walked along the river to Demachiyanagi Station. This stretch was actually really enjoyable. It showed me a different side of Kyoto. A lot of people were just hanging by the riverside, going on runs, etc. At Demachiyanagi Station, I took transit to Kibuneguchi station, and walked/visited all the shrines up to the rear shrine. I then took the path through the forest toward Kurama and stopped at Kuramadera Temple to enjoy the views. The trail is pretty easy and there were some really nice views (mainly on the east side) with the leaves starting to change colours. After reaching Kurama, I decided not to go the onsen and just went back to Demachiyanagi Station. I meandered back to the main strip near Karasuma Station, zigzagging through the market and the adjacent alleys/streets and popping into the national garden. I had a late eel lunch at Sumiyaki Unafuji Daimaru Kyoto Bettei, and then hopped onto a bus to the northern end of the Philospher’s Path. I walked south on the path to Eikandō Temple for the autumn illumination. Both the path and temple were actually really nice strolls at night, but I think they’d be better with daylight. I took a bus back to Karasuma Station, had yakitori at Torikizoku again and called it an early-ish night.
+
+ 
+
+The last day I left really early. I wasn’t able to pick up a knife I wanted in Sakai when I was there, so I decided to try one last time. I showed up early and got it, and then headed to Takayama. The Hida train ride was really nice. Views were great and made better when paired with an ekiben!
+
+ 
+
+**Takayama:** November 24, 2025 - November 25, 2025
+
+ 
+
+After arriving in Takayama, I decided to just explore the old town. It’s quite quaint. I mainly spent time in shops and tried a few sake breweries. I also had a couple hida beef skewers at Hidagyu no komori, which were delicious. I had yakiniku for dinner at Aji-no-Yohei. After dinner, I just walked around and explored. I visited Hie Shrine and Hida Tenmangu Shrine in the south, and meandered up north west of the train station, near Takayama Sky Park. (I regret not going up Sky Park though! The views are supposed to be nice, but the weather wasn’t cooperating so I forfeited it.)
+
+ 
+
+The following morning, I walked through the old town on the east side of the river again. I really enjoy the morning and evening peacefulness. I visited the Miyagawa morning market, the Hida Kokubun-ji Temple and then walked to the Hida no Sato Folk Village Museum. It’s a bunch of historic houses with educational displays inside. There were houses brought in from different areas of Gifu. It was raining off-and-on that day, so it was nice to be able to duck into the houses. I enjoyed this more than I had thought. There’s plenty to read, and I found the construction interesting. Afterward, I stopped by Hida Craft Beer for a pint before returning to downtown. This turned out to be my favourite craft brewery! (Originally, I wanted to visit the Matsukura Castle ruins and the Sky Park, but alas, the clouds foiled my plans.) I visited the Takayama Jinya, which is an old governing building -- lovely to see the architecture. I grabbed a couple snacks -- hida beef sushi at 金乃こって牛, and a bun at Kikura Kami Ninomachi -- and went to try the other two distilleries. The Retro and Shōwa-kan Museums were on my list of places to visit, but I ran out of time before my bus to Kanazawa.
+
+ 
+
+**Kanazawa:** November 25, 2025 - November 27, 2025
+
+ 
+
+After arriving in Kanazawa, I walked to my accommodation near Omicho Market and then went to grab a seafood donburi for dinner at Izakaya Sashimiya Ōmichō. I meandered my way over to the east side of the Asano River for a flight at Oriental Brewing, and then continued through Higashi Chaya. I started to go up Overlook Hill, but the storm clouds were really coming in, so I stopped at 三浦彦太郎君之像. Regardless, I had some great city night views at Hosenji Temple. I decided to head back and call it a night with the rain and wind picking up.
+
+ 
+
+The following day, I went to Noukabanzai Tonariya Nodoguro for a mamameshi breakfast -- I really enjoyed it. I walked around Kanazawa Castle (which was under repair) to Kenroku-en Garden. The garden was nice, but it was still raining on-and-off, which detracted from the experience. There were a few pockets of sunlight and the views of the city from up top were pretty nice. I also went to the Ishikawa Prefectural Museum of Traditional Arts and Crafts, which I may have enjoyed more. Afterward, I went back to the Omicho Market. I had a curry lunch at Kanazawa Curry Laboratory, and a small crab snack (It was crab season.) and grilled loach snack at two random vendors. I walked to the Nagamachi samurai district. I visisted the Kanazawa City Ashigaru Museum and Nomura-ke Samurai Heritage Residence, which were old samurai houses from different classes. It was neat to see the difference. After exploring the area for a bit, I went to Myouryuji (Ninja Temple) -- a temple which was built with traps and secret doors -- and Ninja Weapon Museum in the Nishi Chaya District. The guide through the temple was pretty enjoyable. I think a lot of people enjoy the ninja weapon museum, but I think I preferred some of the other museums I’ve visited more. I walked around Tatemachi for a bit, and ended up at Craft Beer Bar & Pub Tatemachi CHE. I chatted with a random other traveler for a few hours, and then went to Torikizoku for dinner as most places were now closed. I called it a night after and then just headed back to my accommodations.
+
+ 
+
+The last day, I decided to see if I could get a better view. I went back to Noukabanzai Tonariya Nodoguro for breakfast again, then headed over to Higashi Chaya and back up to Hosenji Temple. I enjoyed the stroll through the neighbourhoods, and the views up top, but I ultimately decided not to continue to the top of overlook hill. I didn’t want to get back to Tokyo too late, so I just meandered my way to Kanazawa Station, through Hikosomachi.
+
+ 
+
+**Tokyo:** November 27, 2025 - November 30, 2025
+
+ 
+
+After arriving in Ikebukuro, I went to asahi for a steak lunch. I then explored Ikebukuro PARCO, to find the Evangelion Store and the Kei Mochizuki art exhibit. Unfortunately, I couldn’t book a ticket for the same day online, so I postponed it till the following day. It was still early-ish, so I hopped on a subway and went to Setagaya City to visit the Hitohira store. I also grabbed a taiyaki snack at 横浜くりこ庵 三軒茶屋店. Afterward, I went back to Ikebukuro to check-in to my accommodations. I went to the SUNSHINE 60 OBSERVATORY. The views were great at night and definitely worth it for me. I explored Sunshine City. The Pokémon Center and Bandai Namco Cross Store were pretty cool to see. (I wish I would have had time to go back, but I was in other areas instead -- next time!) I had ramen dinner at Karashibi Miso Ramen Kikanbō, and then meandered the streets. There were so many gatcha, claw and other game stores! It was definitely neat to see the contrast, especially after all the time I’ve been spending at temples and old neighbourhoods. I walked back to my accommodations after those places started to close.
+
+ 
+
+The following day, I went directly to Roppongi Hills in the morning. (Rush hour on the subway is wild! People are too dense for my Bluetooth signal to pass through them, haha. Also, can confirm: Shibuya crossing is just a busy crossing.) I walked around the neighbourhood for awhile, and then headed up to Mori Tower for the Evangelion 30^(th) Anniversary Exhibit. As an old fan of the series, I really enjoyed the exhibit. It’s also at the top, so I had some really good views of the city – with Mt. Fuji in the background too! Afterward, I planned to do some kitchen equipment shopping. I took the subway to Tawaramachi Station (southwest of Asakusa), walked toward Asakusa and meandered my way up to Sensō-ji. I zigzagged a bit to explore the area. I had a melon pan snack at Asakusa Kagetsudō Melon Bread and an eel onigiri snack at Asakusa Unana before heading to Kappabashi Street. The knife selection was pretty disappointing for me -- a lot of overpriced stuff – but there were a couple decent pieces at a couple stores. It wasn’t bad for general kitchen stuff though (e.g. brushes, spatulas, etc.). Afterward, I walked down to Morihei near Asakusabashi Station for natural stones and then west to 2k540 Aki-Oka between Ueno and Akihabara Station for some pottery. I grabbed a quick egg sandwich at Egg Baby Café and then took the subway back to Ikebukuro. I went to the Kei Mochizuki art exhibit, went to the Evangelion store, had dinner at gyukatsu at Gyukatsu Motomura, and then wandered around the west side of Ikebukuro before calling it a night. I enjoyed the exhibit more than I thought I would!
+
+ 
+
+The third day was a mix of exploration and dealing with logistics. I had started picking up souvenirs, but I only had a carry-on piece, so I needed luggage. I walked from Ikebukuro to Shinjuku station. I ended up getting two IKEA bags to use as luggage (nested in one-another), picked up some gifts from Itoya, LOFT, Hands, Don Quixote, drug stores, etc. I heard that Shinjuku is a busy station, and I see what people mean now -- I spent some time to just watching all the trains. I stopped at TSUKEMEN RAMEN NAMIURA for a tsukemen lunch. I went to Akihbara afterward. (Originally, Meiji Jingu and the walk to Shibuya were on my list, but I spent too long in Shinjuku.) The evening vibe is very different -- a lot more active. I went through some of the malls, and shops from Akihabara Station to Okachimachi Station. I also grabbed a taiyaki snack from Kurikoan. I took the subway back to Ikebukuro and had omurice for dinner at yellow. Unfortunately, by the time I was done, places were starting to close. I went to grab a few last minute gifts and then headed back to my accommodations, since I still needed to pack.
+
+ 
+
+The last morning always feels weird -- maybe a bit bittersweet? I headed out early and walked around Ikebukuro. I sat around the east side of the station -- definitely less morning traffic than I was expecting. Once stores started to open, I went to grab some last minute plane snacks and pantry goods to bring back. I then packed up, took a subway and bus to the airport. Check-in was faster than expected, I definitely could have stayed in town a bit longer, but oh well. Less stress this way, and I guess I’ll just have to come back.
+
+ 
+
+**Final thoughts**
+
+ 
+
+Overall, it was a great trip. It was busy and I moved around a lot, but I never felt tired from it, was able to see a lot of cool stuff and gave myself moments to just sit and take it in. A few random thoughts:
+
+ 
+
+Looking back at it, I covered a lot: I walked a lot (\~35k daily average), ate a lot (snacks and meals for days), and read a lot (every single plaque).
+
+ 
+
+Travel was super convenient. Transit was easy to navigate, either via the Google Maps or JapanTravel app. Most places I visited took Suica, and Apple Wallet has easy access to Suica for international users. This could then be connected to SmartEx for shinkansen. That said, sometimes it would take be a bit more time to walk than to take transit, which would let me see so much more of the city.
+
+ 
+
+I started early to avoid the crowds and ended late to see more at night. Because of that, konbinis were great for coffee on-the-go and fast food chains, like Yoshinoya, were great for early morning breakfast when I didn’t want konbini food.
+
+ 
+
+Because I only had a backpack, I often just carried everything with me. It kept things more flexible -- there were a couple times when I wouldn’t have detoured if I had large luggage. I also kept plans pretty flexible, so I usually modified things at night or during the day.",reddit_api,https://www.reddit.com/r/JapanTravel/comments/1pbzbse/trip_report_november_930_hiroshimatokyo_corridor/,,6,,0.9,36.0,2025-12-02T04:39:35+00:00,2025-12-09T09:53:19.987933+00:00,"storm, food, fish, market, ration, rice","['storm', 'food', 'fish', 'market', 'ration', 'rice']","['storm', 'food']","{'original_subreddit': 'JapanTravel', 'original_reddit_id': '1pbzbse', 'raw_url': 'https://www.reddit.com/r/JapanTravel/comments/1pbzbse/trip_report_november_930_hiroshimatokyo_corridor/', 'reddit_is_gallery': False, 'reddit_is_video': False, 'reddit_score': 15, 'reddit_num_comments': 6, 'reddit_upvote_ratio': 0.9, 'reddit_top_comment': '**Our FAQ is constantly being updated with more information and you can start** [**here**](https://www.reddit.com/r/JapanTravel/wiki/faqs/japantravel) **with regards to trip planning if you need tips, advice, or have questions about planning your travel to Japan.**  You can also join our [Discord community](https://discord.gg/3f7KBUMwU4), comment in our stickied weekly discussion thread, or check out /r/JapanTravelTips for quick questions. Thank you!\n\n\n*I am a bot, and this action was performed ', 'yt_view_count': None, 'yt_like_count': None, 'yt_comment_count': None, 'reddit_engagement_score': 36.0}"
